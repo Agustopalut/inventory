@@ -69,15 +69,14 @@
             </div>
         @endif        
     </div>
-    <table class="table mt-4 ms-5">
+    <table class="table mt-4 ms-1">
         <thead class="text-center">
             <tr>
-                <td class="text-center" scope="col-md-2">Kd barang keluar</td>
+                <td class="text-center" scope="col-md-2">Kode barang keluar</td>
                 <td class="text-center" scope="col-md-2">Tanggal keluar</td>
                 <td class="text-center" scope="col-md-4">Tujuan</td>
                 <td class="text-center" scope="col-md-2">Keterangan</td>
-                <td class="text-center" scope="col-md-2">User</td>
-                <td class="text-center" scope="col-md-2">Total barang keluar</td>
+                <td class="text-center" scope="col-md-2">Diinput oleh </td>
             </tr>
         </thead>
         <tbody>
@@ -102,7 +101,6 @@
                         <td class="text-center">{{ $item->tujuan }}</td>
                         <td class="text-center">{{ $item->keterangan }}</td>
                         <td class="text-center">{{ $item->users->name }}</td>
-                        <td class="text-center">{{ $item->detail->count() }}</td>
                     </tr>
                 @endforeach
             @endif

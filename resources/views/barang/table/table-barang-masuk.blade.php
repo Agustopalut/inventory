@@ -15,9 +15,9 @@
         <td class="text-center">Rp{{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
         <td class="text-center">Rp{{ number_format($item->harga_satuan * $item->jumlah, 0, ',', '.') }}</td>
         <td class="text-center">
-            <a href="/details/barang-masuk/{{ $item->kd_barang_masuk }}" class="btn btn-primary btn-sm">Lihat</a>
+            <a href="/details/barang-masuk/{{ $item->kd_barang_masuk }}" class="btn btn-success btn-sm">Lihat</a>
             @can('update-barang-masuk')
-                <a href="/update/barang-masuk/{{ $item->kd_barang_masuk }}" class="btn btn-success btn-sm">Ubah</a>
+                <a href="/update/barang-masuk/{{ $item->kd_barang_masuk }}" class="btn btn-primary btn-sm">Ubah</a>
             @endcan
 
             @can('delete-barang-masuk')

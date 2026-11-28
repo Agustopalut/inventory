@@ -15,7 +15,7 @@ class BarangmasterController extends Controller
 
         $barang = Barangmaster::all();
         return view('barang.barang-master', [
-            'title' => 'barang master',
+            'title' => 'Barang Utama',
             'barangmaster' => $barang
         ]);
     }
@@ -23,7 +23,7 @@ class BarangmasterController extends Controller
     public function input()
     {
         return view('barang.add-barang-master', [
-            'title' => 'input barang master'
+            'title' => 'Menambah Barang Utama'
         ]);
     }
 

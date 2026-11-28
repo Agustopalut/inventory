@@ -34,7 +34,8 @@
                                 <a class="nav-link" href="/barang-keluar"> <span class="text-light">Barang Keluar</span>
                                 </a>
                                 <a class="nav-link" href="/stok-opname"> <span class="text-light">Stok Opname</span> </a>
-                                <a class="nav-link" href="/approval-request"> <span class="text-light">Permintaan Persetujuan</span> </a>
+                                <a class="nav-link" href="/approval-request"> <span class="text-light">Permintaan
+                                        Persetujuan</span> </a>
                             </nav>
                         </div>
                     </a>
@@ -62,23 +63,25 @@
                         </div>
                     </a>
                 @endcan
-                <a class="nav-link" href="">
-                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
-                        data-bs-target="#collapseLayouts3" aria-expanded="false" aria-controls="collapseLayouts">
-                        <div class="sb-nav-link-icon text-light"> <span class="text-light">Produksi</span></div>
-                    </a>
-                    <div class="collapse" id="collapseLayouts3" aria-labelledby="headingOne"
-                        data-bs-parent="#sidenavAccordion">
-                        <nav class="sb-sidenav-menu-nested nav">
-                            <a class="nav-link text-light" href="/production-request">Production Request</a>
-                        </nav>
-                    </div>
-                </a>
 
+                @can('melihat-production-request')
+                    <a class="nav-link" href="">
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                            data-bs-target="#collapseLayouts3" aria-expanded="false" aria-controls="collapseLayouts">
+                            <div class="sb-nav-link-icon text-light"> <span class="text-light">Produksi</span></div>
+                        </a>
+                        <div class="collapse" id="collapseLayouts3" aria-labelledby="headingOne"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link text-light" href="/production-request">Permintaan produksi</a>
+                            </nav>
+                        </div>
+                    </a>
+                @endcan
                 <hr class="mb-0">
                 <form action="/logout" method="post">
                     @csrf
-                    <button type="submit" class="btn btn-danger ms-3 mt-3">Logout</button>
+                    <button type="submit" class="btn btn-danger ms-3 mt-3">Keluar</button>
                 </form>
             </div>
         </div>

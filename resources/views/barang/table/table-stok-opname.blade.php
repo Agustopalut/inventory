@@ -5,7 +5,7 @@
         <td>{{ $item->user->name }}</td>
         <td>{{ $item->stok_opname_detail_count }}</td>
         <td>
-            <a href="/detail/stok-opname/{{ $item->kd_opname }}" class="btn btn-primary">Lihat</a>
+            <a href="/detail/stok-opname/{{ $item->kd_opname }}" class="btn btn-success">Lihat</a>
 
             @can('delete-stok-opname')
                 <form action="/delete/stok-opname/{{ $item->kd_opname }}" class="d-inline" method="POST">

@@ -13,7 +13,7 @@
                 <div class="row">
                     <div class="col-md-6 w-50">
                         <label for="namaBarang" class="form-label">Pilih barang : </label>
-                        <select class="form-select @error('id_barang') is-invalid
+                        <select class="form-select @error('id_barang.0') is-invalid
                         @enderror"
                             name="id_barang" id="id_barang">
                             <option value="" selected>Pilih Barang : </option>

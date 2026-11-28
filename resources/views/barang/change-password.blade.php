@@ -1,13 +1,13 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-4">Change password</h1>
+    <h1 class="mt-4">Ubah Kata Sandi</h1>
 
     <div class="card mt-4">
         <form action="/change-password" method="post">
             @csrf
             <div class="card-header text-end">
-                <button class="btn btn-primary btn-sm" type="submit" name="submit">Update</button>
+                <button class="btn btn-primary btn-sm" type="submit" name="submit">Simpan</button>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -17,7 +17,7 @@
                             id="namaUser" disabled readonly>
                     </div>
                     <div class="col-md-6 w-50">
-                        <label for="password" class="form-label">Password </label>
+                        <label for="password" class="form-label">Kata Sandi </label>
                         <input type="password"
                             class="form-control form-satuan @error('password')
                             is-invalid
@@ -27,12 +27,12 @@
                 </div>
                 <div class="row mt-5">
                     <div class="col-md-6">
-                        <label for="role" class="form-label">Role </label>
+                        <label for="role" class="form-label">Peran </label>
                         <input type="text" class="form-control" value="{{ Auth::user()->getRoleNames()->first() }}"
                             id="role" readonly disabled>
                     </div>
                     <div class="col-md-6">
-                        <label for="confirmPassword" class="form-label">Confirm password </label>
+                        <label for="confirmPassword" class="form-label">Ulangi Kata Sandi </label>
                         <input type="password"
                             class="form-control @error('password_confirmation')
                             is-invalid

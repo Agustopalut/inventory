@@ -119,7 +119,7 @@
         <thead>
             <tr>
                 <th class="kode">
-                    Kd<br>
+                    Kode<br>
                     barang<br>
                     masuk
                 </th>

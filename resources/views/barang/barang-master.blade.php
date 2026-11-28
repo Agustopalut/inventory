@@ -21,8 +21,8 @@
             <tr>
                 <th class="text-center" scope="col">No</th>
                 <th class="text-center" scope="col">Nama</th>
-                <th class="text-center" scope="col">Satuan</th>
                 <th class="text-center" scope="col">Stok</th>
+                <th class="text-center" scope="col">Satuan</th>
                 <th class="text-center" scope="col">Aksi</th>
             </tr>
         </thead>
@@ -52,7 +52,7 @@
 
                     fetch(
                             `{{ route('barangmaster.search') }}?keyword=${encodeURIComponent(keyword)}`
-                            )
+                        )
                         .then(response => {
                             if (!response.ok) {
                                 throw new Error('Terjadi kesalahan saat mencari data.');
@@ -72,7 +72,6 @@
             });
 
         });
-
     </script>
     @if (session('success'))
         <script>

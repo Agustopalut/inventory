@@ -13,7 +13,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 w-50">
-                        <label for="namaBarang" class="form-label">Pilih barang : </label>
+                        <label for="namaBarang" class="form-label">Nama Barang </label>
                         <input type="text" class="form-control" value="{{ $data->barang_master->nama_barang }}" readonly>
                     </div>
                     <div class="col-md-6 w-50">

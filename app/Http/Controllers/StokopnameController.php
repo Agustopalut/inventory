@@ -218,6 +218,7 @@ class StokopnameController extends Controller
         $keyword = $request->keyword;
 
         $stokopname = StokOpnameHeader::when($keyword !== '', fn($q) => $q->where('kd_opname', 'like', "%{$keyword}%"))
+            ->withCount('stok_opname_detail')
             ->latest()
             ->get();
 

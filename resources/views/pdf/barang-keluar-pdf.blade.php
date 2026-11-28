@@ -96,15 +96,15 @@
     <table>
         <thead>
             <tr>
-                <th style="width: 11%;">Kd Barang Keluar</th>
+                <th style="width: 11%;">Kode Barang Keluar</th>
                 <th style="width: 10%;">Tanggal Keluar</th>
-                <th style="width: 11%;">Kd Barang Masuk</th>
+                <th style="width: 11%;">Kode Barang Masuk</th>
                 <th style="width: 13%;">Nama Barang</th>
                 <th style="width: 10%;">Jumlah Keluar</th>
                 <th style="width: 12%;">Harga Satuan</th>
                 <th style="width: 12%;">Subtotal</th>
                 <th style="width: 9%;">Satuan</th>
-                <th style="width: 12%;">User</th>
+                <th style="width: 12%;">Diinput oleh</th>
             </tr>
         </thead>
 

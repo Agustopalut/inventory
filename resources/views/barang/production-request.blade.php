@@ -1,28 +1,28 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-4">Request production management</h1>
+    <h1 class="mt-4">Permintaan Produksi</h1>
 
     <div class="row mt-4">
         @can('input-production-request')
             <div class="col-md-9">
-                <a href="/input/production-request" class="btn btn-primary">Request barang</a>
+                <a href="/input/production-request" class="btn btn-primary">Tambah permintaan</a>
             </div>
         @endcan
 
         <div class="col-md-3">
-            <input type="text" class="form-control-md w-70 form-control left cari-user" placeholder="Cari request">
+            <input type="text" class="form-control-md w-70 form-control left cari-user" placeholder="Cari...">
         </div>
     </div>
     <table class="table mt-4">
         <thead>
             <tr>
                 <td class="text-center" scope="col-md-2">No</td>
-                <td class="text-center" scope="col-md-4">ID Request </td>
-                <td class="text-center" scope="col-md-2">Tanggal</td>
+                <td class="text-center" scope="col-md-4">Kode Permintaan</td>
+                <td class="text-center" scope="col-md-2">Tanggal Permintaan</td>
                 <td class="text-center" scope="col-md-2">Total barang</td>
-                <td class="text-center" scope="col-md-2">User</td>
-                <td class="text-center" scope="col-md-2">Action</td>
+                <td class="text-center" scope="col-md-2">Diajukan Oleh</td>
+                <td class="text-center" scope="col-md-2">Aksi</td>
             </tr>
         </thead>
         <tbody>

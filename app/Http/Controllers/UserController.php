@@ -102,7 +102,7 @@ class UserController extends Controller
     public function changePassword()
     {
         return view('barang.change-password', [
-            'title' => 'change password'
+            'title' => 'Ubah Kata Sandi'
         ]);
     }
 

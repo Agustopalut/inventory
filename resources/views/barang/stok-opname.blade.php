@@ -18,7 +18,7 @@
             <tr class="text-center">
                 <th scope="col-md-2">Kode Opname</th>
                 <td scope="col-md-4">Tanggal</td>
-                <td scope="col-md-4">Diinput Oleh</td>
+                <td scope="col-md-4">Dicatat Oleh</td>
                 <td scope="col-md-4">Jumlah barang yang dicek</td>
                 <td scope="col-md-2">Aksi</td>
             </tr>

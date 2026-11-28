@@ -66,7 +66,7 @@
                         @enderror"
                     id="approval"">
                     <option value="" selected>Menunggu Persutujuan</option>
-                    <option value="Disetujui">Diterima</option>
+                    <option value="Disetujui">Disetujui</option>
                     <option value="Ditolak">Ditolak</option>
                 </select>
                 @error('status')

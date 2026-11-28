@@ -58,12 +58,12 @@
                                         <div class="form-floating mb-3">
                                             <input class="form-control" id="inputUsername" type="text"
                                                 placeholder="masukan username" name="name" />
-                                            <label for="inputEmail">Username</label>
+                                            <label for="inputEmail">Nama</label>
                                         </div>
                                         <div class="form-floating mb-3">
                                             <input class="form-control" id="inputPassword" type="password"
                                                 placeholder="Password" name="password" />
-                                            <label for="inputPassword">Password</label>
+                                            <label for="inputPassword">Kata sandi</label>
                                         </div>
 
                                         <div class="d-flex align-items-center justify-content-between mt-4 mb-0">

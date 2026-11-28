@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <option value="">Pilih Barang :</option>
         `;
 
-            dataBarang.forEach(function (item) {
+            dataBarang.forEach(function (item,index) {
 
                 options += `
                 <option value="${item.id_barang}">

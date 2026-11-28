@@ -23,7 +23,7 @@ class BarangmasukController extends Controller
             ->latest()
             ->get();
         return view('barang.barang-masuk', [
-            'title' => 'barang masuk',
+            'title' => 'Barang Masuk',
             'barangmasuk' => $data,
         ]);
     }
@@ -34,7 +34,7 @@ class BarangmasukController extends Controller
         $barang = Barangmaster::all();
 
         return view('barang.add-barang-masuk', [
-            'title' => 'input barang masuk',
+            'title' => 'Menambah Barang Masuk',
             'data' => $barang
         ]);
     }

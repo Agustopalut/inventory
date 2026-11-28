@@ -23,7 +23,7 @@
         <div class="col-md-5"></div>
         <div class="row mt-2">
             <div class="col-md-2">
-                <span>Diinput oleh</span>
+                <span>Dicatat oleh</span>
             </div>
             <div class="col-sm-1">
                 <span>:</span>

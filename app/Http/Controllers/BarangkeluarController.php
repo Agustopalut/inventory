@@ -22,8 +22,8 @@ class BarangkeluarController extends Controller
     public function index()
     {
         $data = BarangkeluarHeader::with('users')
-        ->latest()
-        ->get();
+            ->latest()
+            ->get();
         return view('barang.barang-keluar', [
             'title' => 'barang keluar',
             'barangkeluar' => $data,
@@ -42,24 +42,28 @@ class BarangkeluarController extends Controller
 
     public function store(Request $request)
     {
+        $validate = $request->validate([
+            'tujuan' => 'required|string|regex:/^[\pL\pN\s.-]+$/u',
+            'keterangan' => 'nullable',
+            'tanggal_keluar' => 'required|date',
+
+            'id_barang' => 'required|array|min:1',
+            'id_barang.*' => 'required|integer',
+
+            'jumlah' => 'required|array|min:1',
+            'jumlah.*' => 'required|numeric|min:1',
+        ], [
+            'tujuan.required' => "Kolom tujuan wajib diisi",
+            'id_barang.required' => "Barang wajib dipilih",
+            'id_barang.*.required' => "Barang wajib dipilih",
+            'jumlah.required' => 'Jumlah wajib diisi',
+            'jumlah.*.required' => 'Jumlah wajib diisi',
+            'tanggal_keluar.required' => 'Tanggal keluar wajib diisi'
+        ]);
         try {
-            $request->validate([
-                'tujuan' => 'required',
-                'keterangan' => 'nullable',
-                'tanggal_keluar' => 'required',
-
-                'id_barang' => 'required|array|min:1',
-                'id_barang.*' => 'required|integer',
-
-                'jumlah' => 'required|array|min:1',
-                'jumlah.*' => 'required|numeric|min:1',
-            ]);
-
-            $idBarang = $request->id_barang;
-            $jumlah = $request->jumlah;
+            $idBarang = $validate['id_barang'];
+            $jumlah = $validate['jumlah'];
             // dd($idBarang,$jumlah);
-
-
             $last = BarangkeluarHeaderPending::orderBy('kd_barang_keluar_pending', 'desc')->first();
             if ($last) {
                 $nomor = (int) substr($last->kd_barang_keluar_pending, 2) + 1;
@@ -134,21 +138,20 @@ class BarangkeluarController extends Controller
                     }
                 }
 
-                 ApprovalRequest::create([
-                        'kd_transaksi_pending' => $kode,
-                        'user_id' => Auth::id(),
-                        'modul' => 'Barang keluar',
-                        'aksi' => 'Menambah',
-                        'tanggal_request' => Carbon::now()
-                    ]);
+                ApprovalRequest::create([
+                    'kd_transaksi_pending' => $kode,
+                    'user_id' => Auth::id(),
+                    'modul' => 'Barang keluar',
+                    'aksi' => 'Menambah',
+                    'tanggal_request' => Carbon::now()
+                ]);
 
-                    History::create([
-                        'user_id' => Auth::id(),
-                        'id_referesni' => $kode,
-                        'keterangan' => Auth::user()->name . ' Mengirim permintaan untuk menginput barang keluar dengan kode : ' . $kode,
-                        'tanggal' => Carbon::now()
-                    ]);
-                    
+                History::create([
+                    'user_id' => Auth::id(),
+                    'id_referesni' => $kode,
+                    'keterangan' => Auth::user()->name . ' Mengirim permintaan persetujuan menambah barang keluar dengan kode : ' . $kode,
+                    'tanggal' => Carbon::now()
+                ]);
             });
             return redirect('/barang-keluar')->with('pending', 'Permintaan menambah barang keluar berhasil dikirim, sedang menunggu persetujuan manager');
         } catch (\Exception $e) {
@@ -263,15 +266,16 @@ class BarangkeluarController extends Controller
         ]);
     }
 
-    public function search(Request $request) {
+    public function search(Request $request)
+    {
         $keyword = $request->keyword;
 
-        $barangkeluar = BarangkeluarHeader::when($keyword !== '', fn ($q) => $q->where('kd_barang_keluar','like',"%{$keyword}%"))
-        ->latest()
-        ->get();
+        $barangkeluar = BarangkeluarHeader::when($keyword !== '', fn($q) => $q->where('kd_barang_keluar', 'like', "%{$keyword}%"))
+            ->latest()
+            ->get();
 
         return response()->json([
-            'html' => view('barang.table.table-barang-keluar',[
+            'html' => view('barang.table.table-barang-keluar', [
                 'barangkeluar' => $barangkeluar
             ])->render()
         ]);

@@ -19,8 +19,8 @@ class AuthController extends Controller
             'name' => 'required',
             'password' => 'required'
         ],[
-            'name.required' => 'username wajib diisi',
-            'password.required' => 'password wajib diisi'
+            'name.required' => 'nama wajib diisi',
+            'password.required' => 'kata sandi wajib diisi'
         ]);
 
         if(Auth::attempt($credentials)){
@@ -36,7 +36,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'name' => 'username atau password salah.',
+            'name' => 'nama atau kata sandi salah.',
         ]);
     }
 
