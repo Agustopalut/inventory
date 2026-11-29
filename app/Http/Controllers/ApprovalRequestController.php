@@ -59,7 +59,7 @@ class ApprovalRequestController extends Controller
                 ]);
 
             case 'barang-keluar':
-                $barangHeaderPending = BarangkeluarHeaderPending::where('kd_barang_keluar_pending', $id)->firstOrFail();
+                $barangHeaderPending = BarangkeluarHeaderPending::with('user')->where('kd_barang_keluar_pending', $id)->firstOrFail();
                 $barangDetailPending = BarangkeluarDetailPending::with('barang_masuk.barang_master')->where('kd_barang_keluar_pending', $id)->get();
 
                 return view('barang.update-approval-barang-keluar', [
@@ -69,12 +69,14 @@ class ApprovalRequestController extends Controller
                     'kode' => $barangHeaderPending->kd_barang_keluar_pending,
                     'keterangan' => $barangHeaderPending->keterangan,
                     'tanggal_keluar' => $barangHeaderPending->tanggal_keluar,
+                    'tujuan' => $barangHeaderPending->tujuan,
                     'barangDetail' => $barangDetailPending,
+                    'user' => $barangHeaderPending->user->name,
                     'id' => $id
                 ]);
 
             case 'stok-opname':
-                $opnameHeader = StokOpnameHeaderPending::where('kd_opname_pending', $id)->firstOrFail();
+                $opnameHeader = StokOpnameHeaderPending::with('user')->where('kd_opname_pending', $id)->firstOrFail();
                 $opnameDetail = StokOpnameDetailPending::with('barang_master')->where('kd_opname_pending', $id)->get();
                 // dd($opnameDetail->barang_master);
 

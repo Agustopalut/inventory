@@ -6,26 +6,13 @@
         @method('PATCH')
         <div class="row align-middle">
             <div class="col-md-6">
-                <h1 class="mt-4">Permintaan Persetujuan Stok Opname : {{ $aksi }}</h1>
+                <h1 class="mt-4"> Persetujuan {{ $aksi }} Stok Opname </h1>
             </div>
             <div class="col-md-6 text-end mt-4">
                 <button type="submit" class="btn btn-primary" name="submit">Simpan</button>
             </div>
         </div>
         <input type="hidden" name="id_request" value="{{ $id_request }}">
-        <div class="row mt-1">
-            <div class="col-md-2">
-                <span>ID Permintaan</span>
-            </div>
-            <div class="col-sm-1">
-                <span>:</span>
-            </div>
-            <div class="col-md-4">
-                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
-                    readonly value="{{ $id_request }}">
-            </div>
-            <div class="col-md-5"></div>
-        </div>
         <div class="row mt-1">
             <div class="col-md-2">
                 <span>Kd Transaksi</span>
@@ -47,8 +34,21 @@
                 <span>:</span>
             </div>
             <div class="col-md-4">
-                <input type="date" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
-                    readonly value="{{ $opnameHeader->tangga_opname }}">
+                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                    readonly value="{{ \Carbon\Carbon::parse($opnameHeader->tangga_opname)->translatedFormat('d F Y')  }}">
+            </div>
+            <div class="col-md-5"></div>
+        </div>
+        <div class="row mt-1">
+            <div class="col-md-2">
+                <span>Diajukan oleh : </span>
+            </div>
+            <div class="col-sm-1">
+                <span>:</span>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                    readonly value="{{ $opnameHeader->user->name  }}">
             </div>
             <div class="col-md-5"></div>
         </div>
@@ -111,10 +111,19 @@
                         <tr class="text-center">
                             <th class="">{{ $loop->iteration }}</th>
                             <td><input type="text" value="{{ $item->barang_master->nama_barang }}" readonly></td>
-                            <td><input type="text" value="{{ strtolower($item->barang_master->satuan) === 'kg' ? rtrim(rtrim(number_format($item->stok_sistem, 2, '.', ''), '0'), '.') : number_format($item->stok_sistem, 0, ',', '.')}}" readonly></td>
                             <td><input type="text"
-                                value="{{ strtolower($item->barang_master->satuan)  === 'kg' ? rtrim(rtrim(number_format($item->stok_fisik, 2, '.', ''), '0'), '.') : number_format($item->stok_fisik, 0, ',', '.') }}"
-                                readonly></td>
+                                    value="{{ strtolower($item->barang_master->satuan) === 'kg' ? rtrim(rtrim(number_format($item->stok_sistem, 2, '.', ''), '0'), '.') : number_format($item->stok_sistem, 0, ',', '.') }}"
+                                    readonly></td>
+                            <td><input type="text"
+                                    value="{{ strtolower($item->barang_master->satuan) === 'kg' ? rtrim(rtrim(number_format($item->stok_fisik, 2, '.', ''), '0'), '.') : number_format($item->stok_fisik, 0, ',', '.') }}"
+                                    readonly></td>
+                            @if ($item->stok_fisik > $item->stok_sistem)
+                                <td class="text-center">+{{ $item->stok_fisik - $item->stok_sistem }}</td>
+                            @elseif ($item->stok_fisik < $item->stok_sistem)
+                                <td class="text-center">{{ $item->stok_fisik - $item->stok_sistem }}</td>
+                            @else
+                                <td class="text-center">{{ $item->stok_fisik - $item->stok_sistem }}</td>
+                            @endif
                             <td><input type="text" value="{{ $item->barang_master->satuan }}" readonly></td </tr>
                     @endforeach
 

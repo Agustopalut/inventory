@@ -1,7 +1,7 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-4">Menambah Pengguna</h1>
+    <h1 class="mt-4">Tambah Pengguna</h1>
 
     <div class="card mt-4">
         <form action="/add-user" method="post">

@@ -10,8 +10,8 @@
             @can('delete-stok-opname')
                 <form action="/delete/stok-opname/{{ $item->kd_opname }}" class="d-inline" method="POST">
                     @csrf
-                    @method('POST')
-                    <button type="submit" class="btn btn-danger btn-delete">Hapus</button>
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-delete btn-danger">Hapus</button>
                 </form>
             @endcan
 

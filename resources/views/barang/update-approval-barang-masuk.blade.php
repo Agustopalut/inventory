@@ -1,7 +1,7 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-4">Permintaan Persetujuan Barang Masuk : {{ $aksi }}</h1>
+    <h1 class="mt-4">Persetujuan {{ $aksi }} Barang Masuk</h1>
 
     <div class="card mt-4">
         <form action="/update/approval/{{ $id_referensi->kd_transaksi_pending }}/{{ $aksi }}" method="post">

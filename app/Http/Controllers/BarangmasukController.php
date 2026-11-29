@@ -178,7 +178,7 @@ class BarangmasukController extends Controller
         ApprovalRequest::create([
             'kd_transaksi_pending' => $barangPending->kd_barang_masuk_pending,
             'user_id' => Auth::id(),
-            'modul' => 'barang masuk',
+            'modul' => 'Barang masuk',
             'tanggal_request' => Carbon::now(),
             'aksi' => 'Mengubah'
         ]);

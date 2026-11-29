@@ -6,26 +6,13 @@
         @method('PATCH')
         <div class="row align-middle">
             <div class="col-md-6">
-                <h1 class="mt-4">Perminta Perstujuan Barang Keluar : {{ $aksi }}</h1>
+                <h1 class="mt-4">Perstujuan {{ $aksi }} Barang Keluar </h1>
             </div>
             <div class="col-md-6 text-end mt-4">
-                <button type="submit" class="btn btn-primary" name="submit">Update</button>
+                <button type="submit" class="btn btn-primary" name="submit">Simpan</button>
             </div>
         </div>
         <input type="hidden" name="id_request" value="{{ $id_request }}">
-        <div class="row mt-2">
-            <div class="col-md-2">
-                <span>ID Permintaan</span>
-            </div>
-            <div class="col-sm-1">
-                <span>:</span>
-            </div>
-            <div class="col-md-4">
-                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
-                    readonly value="{{ $id_request }}">
-            </div>
-            <div class="col-md-5"></div>
-        </div>
         <div class="row mt-2">
             <div class="col-md-2">
                 <span>Kode Transaksi</span>
@@ -54,6 +41,32 @@
         </div>
         <div class="row mt-2">
             <div class="col-md-2">
+                <span>Tujuan</span>
+            </div>
+            <div class="col-sm-1">
+                <span>:</span>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                    readonly value="{{ $tujuan }}">
+            </div>
+            <div class="col-md-5"></div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-2">
+                <span>Diajukan oleh</span>
+            </div>
+            <div class="col-sm-1">
+                <span>:</span>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                    readonly value="{{ $user }}">
+            </div>
+            <div class="col-md-5"></div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-2">
                 <span>Status</span>
             </div>
             <div class="col-sm-1">
@@ -61,7 +74,7 @@
             </div>
             <div class="col-md-4">
                 <select name="status" id=""
-                    class="form-select mt-3 @error('status')
+                    class="form-select @error('status')
                             is-invalid
                         @enderror"
                     id="approval"">

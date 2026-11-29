@@ -38,7 +38,7 @@ class UserController extends Controller
             'role' => 'required',
         ], [
             'name.required' => 'Nama wajib diisi',
-            'role.required' => 'Role wajib dipilih',
+            'role.required' => 'Peran wajib dipilih',
         ]);
 
         try {
@@ -51,7 +51,7 @@ class UserController extends Controller
                 $user->assignRole($validated['role']);
             });
 
-            return redirect('/users')->with('success', 'User berhasil diinput');
+            return redirect('/users')->with('success', 'Pengguna berhasil diinput');
         } catch (\Exception $e) {
             return back()
                 ->withInput()
@@ -65,7 +65,7 @@ class UserController extends Controller
         $user = User::where('id', $id)->firstOrFail();
         $user->delete();
 
-        return redirect('/users')->with('success', "User berhasil dihapus");
+        return redirect('/users')->with('success', "Pengguna berhasil dihapus");
     }
 
     public function update($id)
@@ -96,7 +96,7 @@ class UserController extends Controller
         $user->syncRoles([$validated['role']]);
         $user->save();
 
-        return redirect('/users')->with('success', 'User berhasil di update');
+        return redirect('/users')->with('success', 'Pengguna berhasil di ubah');
     }
 
     public function changePassword()

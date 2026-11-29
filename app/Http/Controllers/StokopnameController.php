@@ -128,7 +128,7 @@ class StokopnameController extends Controller
                 ApprovalRequest::create([
                     'kd_transaksi_pending' => $id,
                     'user_id' => $opnameHeader->user_id,
-                    'modul' => 'stok opname',
+                    'modul' => 'Stok opname',
                     'tanggal_request' => Carbon::now(),
                     'aksi' => 'Menghapus'
                 ]);

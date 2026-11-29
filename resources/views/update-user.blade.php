@@ -1,7 +1,7 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-4">Update Userr</h1>
+    <h1 class="mt-4">Ubah data pengguna</h1>
 
     <div class="card mt-4">
         <form action="/update/user/{{ $user->id }}" method="post">
