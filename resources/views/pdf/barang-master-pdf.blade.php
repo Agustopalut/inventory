@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
 
@@ -26,7 +27,7 @@
         .garis {
             border-bottom: 1px solid #000;
             margin-bottom: 18px;
-            margin-top:20px;
+            margin-top: 20px;
         }
 
         .judul {
@@ -76,7 +77,7 @@
 
     {{-- Judul --}}
     <div class="judul">
-        Data Barang Master
+        Data Barang Utama
     </div>
 
     {{-- Tabel --}}
@@ -93,7 +94,6 @@
         <tbody>
 
             @foreach ($barang as $item)
-
                 <tr>
                     <td>
                         {{ $loop->iteration }}
@@ -104,18 +104,21 @@
                     </td>
 
                     <td>
-                        {{ $item->stok }}
+                        @if (strtolower($item->satuan) == 'kg')
+                            {{ rtrim(rtrim(number_format($item->stok, 2, '.', ''), '0'), '.') }}
+                        @else
+                            {{ number_format($item->stok, 0, ',', '.') }}
+                        @endif
                     </td>
-
                     <td>
                         {{ $item->satuan }}
                     </td>
                 </tr>
-
             @endforeach
 
         </tbody>
     </table>
 
 </body>
+
 </html>

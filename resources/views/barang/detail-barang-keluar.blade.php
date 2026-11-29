@@ -3,7 +3,7 @@
 @section('content')
     <div class="row align-middle">
         <div class="col-md-6">
-            <h1 class="mt-4">Detail barang keluar</h1>
+            <h1 class="mt-4">Detail Data barang keluar</h1>
         </div>
         <div class="col-md-6 text-end mt-4">
             <a href="/barang-keluar" class="btn btn-primary">Kembali</a>
@@ -11,7 +11,7 @@
     </div>
     <div class="row mt-2">
         <div class="col-md-2">
-            <span>Kode</span>
+            <span>Kode Barang Keluar</span>
         </div>
         <div class="col-sm-1">
             <span>:</span>
@@ -32,6 +32,19 @@
         <div class="col-md-4">
             <input type="date" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
                 readonly value="{{ $itemHeader->tanggal_keluar }}">
+        </div>
+        <div class="col-md-5"></div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-2">
+            <span>Tujuan</span>
+        </div>
+        <div class="col-sm-1">
+            <span>:</span>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                readonly value="{{ $itemHeader->tujuan }}">
         </div>
         <div class="col-md-5"></div>
     </div>

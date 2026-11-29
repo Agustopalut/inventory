@@ -13,7 +13,7 @@
             </div>
         </div>
         <input type="hidden" name="id_request" value="{{ $id_request }}">
-        <div class="row mt-2">
+        <div class="row mt-1">
             <div class="col-md-2">
                 <span>ID Permintaan</span>
             </div>
@@ -26,7 +26,7 @@
             </div>
             <div class="col-md-5"></div>
         </div>
-        <div class="row mt-2">
+        <div class="row mt-1">
             <div class="col-md-2">
                 <span>Kd Transaksi</span>
             </div>
@@ -39,9 +39,9 @@
             </div>
             <div class="col-md-5"></div>
         </div>
-        <div class="row mt-2">
+        <div class="row mt-1">
             <div class="col-md-2">
-                <span>Tanggal keluar</span>
+                <span>Tanggal Opname</span>
             </div>
             <div class="col-sm-1">
                 <span>:</span>
@@ -52,16 +52,16 @@
             </div>
             <div class="col-md-5"></div>
         </div>
-        <div class="row mt-2">
-            <div class="col-md-2">
+        <div class="row align-middle">
+            <div class="col-md-2 mt-2">
                 <span>Status</span>
             </div>
-            <div class="col-sm-1">
+            <div class="col-sm-1 mt-2">
                 <span>:</span>
             </div>
             <div class="col-md-4">
                 <select name="status" id=""
-                    class="form-select mt-3 @error('status')
+                    class="form-select mt-1 @error('status')
                             is-invalid
                         @enderror"
                     id="approval"">
@@ -75,7 +75,7 @@
             </div>
             <div class="col-md-5"></div>
         </div>
-        <div class="row mt-2">
+        <div class="row mt-1">
             <div class="col-md-2">
                 <span>Keterangan</span>
             </div>
@@ -111,17 +111,11 @@
                         <tr class="text-center">
                             <th class="">{{ $loop->iteration }}</th>
                             <td><input type="text" value="{{ $item->barang_master->nama_barang }}" readonly></td>
-                            <td><input type="text" value="{{ $item->stok_sistem }}" readonly></td>
-                            <td><input type="text" value="{{ $item->stok_fisik }}" readonly></td>
-                            @if ($item->stok_fisik > $item->stok_sistem)
-                                <td><input type="text" value="+{{ $item->stok_fisik - $item->stok_sistem }}" readonly></td>
-                            @elseif ($item->stok_fisik < $item->stok_sistem)
-                                <td><input type="text" value="{{ $item->stok_fisik - $item->stok_sistem }}" readonly></td>
-                            @else
-                                <td><input type="text" value="{{ $item->stok_fisik - $item->stok_sistem }}" readonly></td>
-                            @endif
-                            <td><input type="text" value="{{ $item->barang_master->satuan }}" readonly></td
-                        </tr>
+                            <td><input type="text" value="{{ strtolower($item->barang_master->satuan) === 'kg' ? rtrim(rtrim(number_format($item->stok_sistem, 2, '.', ''), '0'), '.') : number_format($item->stok_sistem, 0, ',', '.')}}" readonly></td>
+                            <td><input type="text"
+                                value="{{ strtolower($item->barang_master->satuan)  === 'kg' ? rtrim(rtrim(number_format($item->stok_fisik, 2, '.', ''), '0'), '.') : number_format($item->stok_fisik, 0, ',', '.') }}"
+                                readonly></td>
+                            <td><input type="text" value="{{ $item->barang_master->satuan }}" readonly></td </tr>
                     @endforeach
 
                 </tbody>
@@ -140,7 +134,7 @@
             });
         </script>
     @endif
-    
+
     @if (session('error'))
         <script>
             Swal.fire({

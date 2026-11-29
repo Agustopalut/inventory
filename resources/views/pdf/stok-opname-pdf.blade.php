@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
 
@@ -47,7 +48,8 @@
             table-layout: fixed;
         }
 
-        th, td {
+        th,
+        td {
             border: 1px solid #000;
             padding: 6px 5px;
             text-align: center;
@@ -96,14 +98,14 @@
     <table>
         <thead>
             <tr>
-                <th style="width: 11%;">Kd Barang Stok opname</th>
+                <th style="width: 11%;">Kode opname</th>
                 <th style="width: 10%;">Tanggal Opname</th>
                 <th style="width: 13%;">Nama Barang</th>
                 <th style="width: 12%;">Stok sistem</th>
                 <th style="width: 12%;">stok fisik</th>
                 <th style="width: 12%;">Selisih</th>
                 <th style="width: 9%;">Keterangan</th>
-                <th style="width: 12%;">User</th>
+                <th style="width: 12%;">Dicatat Oleh </th>
             </tr>
         </thead>
 
@@ -116,10 +118,9 @@
                 @endphp
 
                 @forelse ($details as $detail)
-
                     @php
                         $barangMaster = $detail->barang_master;
-                        
+
                     @endphp
 
                     <tr>
@@ -129,35 +130,39 @@
                             </td>
 
                             <td rowspan="{{ $jumlahDetail }}">
-                                {{ \Carbon\Carbon::parse($header->tangga_opname)->format('d-m-Y') }}
+                                {{ \Carbon\Carbon::parse($header->tangga_opname)->translatedFormat('d F Y') }}
                             </td>
                         @endif
 
                         <td>
                             {{ $barangMaster->nama_barang ?? '-' }}
                         </td>
-
-                        <td>
-                            {{ $detail->stok_sistem ?? '-' }}
+                        <td class="text-center">
+                            @if (strtolower($barangMaster->satuan) == 'kg')
+                                {{ rtrim(rtrim(number_format($detail->stok_sistem, 2, '.', ''), '0'), '.') }}
+                            @else
+                                {{ number_format($detail->stok_sistem, 0, ',', '.') }}
+                            @endif
                         </td>
-
-                        <td>
-                            {{ $detail->stok_fisik ?? '-' }}
+                        <td class="text-center">
+                            @if (strtolower($barangMaster->satuan) == 'kg')
+                                {{ rtrim(rtrim(number_format($detail->stok_fisik, 2, '.', ''), '0'), '.') }}
+                            @else
+                                {{ number_format($detail->stok_fisik, 0, ',', '.') }}
+                            @endif
                         </td>
-
-                        @if($detail->stok_fisik > $detail->stok_sistem)
-                                <td>+
-                            {{ $detail->stok_fisik ?? '-' }}
-                        </td>
+                        @if ($detail->stok_fisik > $detail->stok_sistem)
+                            <td>+
+                                {{ $detail->stok_fisik - $detail->stok_sistem ?? '-' }}
+                            </td>
                         @else
                             <td>
-                            {{ $detail->stok_fisik ?? '-' }}
+                                {{ $detail->stok_fisik - $detail->stok_sistem ?? '-' }}
                             </td>
                         @endif
                         <td>
-                            Rp{{ $header->keterangan }}
+                            {{ $header->keterangan }}
                         </td>
-
                         @if ($loop->first)
                             <td rowspan="{{ $jumlahDetail }}">
                                 {{ $header->user->name ?? '-' }}
@@ -183,4 +188,5 @@
     </table>
 
 </body>
+
 </html>

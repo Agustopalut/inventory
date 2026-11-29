@@ -72,10 +72,10 @@
     <table class="table mt-4 ms-1">
         <thead class="text-center">
             <tr>
-                <td class="text-center" scope="col-md-2">Kd opname</td>
-                <td class="text-center" scope="col-md-2">Tanggal opname</td>
+                <td class="text-center" scope="col-md-2">Kode opname</td>
+                <td class="text-center" scope="col-md-2">Tanggal Opname</td>
                 <td class="text-center" scope="col-md-4">keterangan</td>
-                <td class="text-center" scope="col-md-2">User</td>
+                <td class="text-center" scope="col-md-2">Dicatat oleh :</td>
             </tr>
         </thead>
         <tbody>

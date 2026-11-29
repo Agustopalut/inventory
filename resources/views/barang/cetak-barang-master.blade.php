@@ -1,7 +1,7 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-4">Barang master</h1>
+    <h1 class="mt-4">Barang Utama</h1>
 
     <div class="row text-end  w-100">
         @can('cetak-pdf')
@@ -15,8 +15,9 @@
             <tr>
                 <th class="text-center" scope="col">No</th>
                 <th class="text-center" scope="col">Nama</th>
-                <th class="text-center" scope="col">Satuan</th>
                 <th class="text-center" scope="col">Stok</th>
+                <th class="text-center" scope="col">Satuan</th>
+
             </tr>
         </thead>
         <tbody>
@@ -24,8 +25,14 @@
                 <tr>
                     <th class="text-center" scope="row">{{ $loop->iteration }}</th>
                     <td class="text-center">{{ $barang->nama_barang }}</td>
+                    <td class="text-center">
+                        @if (strtolower($barang->satuan) == 'kg')
+                            {{ rtrim(rtrim(number_format($barang->stok, 2, '.', ''), '0'), '.') }}
+                        @else
+                            {{ number_format($barang->stok, 0, ',', '.') }}
+                        @endif
+                    </td>
                     <td class="text-center">{{ $barang->satuan }}</td>
-                    <td class="text-center">{{ $barang->stok }}</td>
                 </tr>
             @endforeach
         </tbody>

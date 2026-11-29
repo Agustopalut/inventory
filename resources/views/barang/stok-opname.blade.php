@@ -6,7 +6,7 @@
     <div class="row mt-3">
         @can('input-stok-opname')
             <div class="col-md-9">
-                <a href="/input/stok-opname" class="btn btn-primary"> <i class='fa-solid fa-plus'></i> Tambah data</a>
+                <a href="/input/stok-opname" class="btn btn-primary">Tambah data</a>
             </div>
         @endcan
         <div class="col-md-3">
@@ -17,7 +17,7 @@
         <thead>
             <tr class="text-center">
                 <th scope="col-md-2">Kode Opname</th>
-                <td scope="col-md-4">Tanggal</td>
+                <td scope="col-md-4">Tanggal Opname</td>
                 <td scope="col-md-4">Dicatat Oleh</td>
                 <td scope="col-md-4">Jumlah barang yang dicek</td>
                 <td scope="col-md-2">Aksi</td>
