@@ -88,7 +88,7 @@ class UserController extends Controller
             'role' => 'required'
         ], [
             'name.required' => 'Nama wajib diisi',
-            'role.required' => 'Role wajib dipilih'
+            'role.required' => 'Peran wajib dipilih'
         ]);
 
         $user = User::where('id', $id)->firstOrFail();
@@ -108,24 +108,23 @@ class UserController extends Controller
 
     public function storePassword(Request $request)
     {
-
-
+        $validated = $request->validate([
+            'password' => 'required|min:5|confirmed',
+            'password_confirmation' => 'required|min:5'
+        ], [
+            'password.required' => 'Kata sandi wajib diisi',
+            'password.min' => 'Kata sandi minimal 5 karakter',
+            'password.confirmed' => 'Kata sandi dan konfirmasi kata sandi berbeda',
+            'password_confirmation.required' => 'Konfirmasi kata sandi wajib diisi',
+            'password_confirmation.min' => 'Konfirmasi kata sandi minimal 5 karakter'
+        ]);
         try {
-            $validated = $request->validate([
-                'password' => 'required|min:5|confirmed',
-                'password_confirmation' => 'required|min:5'
-            ], [
-                'password.required' => 'Password wajib diisi',
-                'password.min' => 'Password minimal 5 karakter',
-                'password.confirmed' => 'Password dan Konfirmasi berbeda',
-                'password_confirmation.required' => 'Confirm Password wajib diisi',
-                'password_confirmation.min' => 'Confirm password minimal 5 karakter'
-            ]);
+
 
             $user = Auth::user();
 
             if (Hash::check($request->password, $user->password)) {
-                throw new Exception('Password baru tidak boleh sama dengan password lama');
+                throw new Exception('Kata sandi baru tidak boleh sama dengan kata sandi lama');
             }
 
             $request->user()->update([
@@ -135,7 +134,7 @@ class UserController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return redirect('/login')->with('success','Mengubah password berhasil dilakukan');
+            return redirect('/login')->with('success', 'Mengubah kata sandi berhasil dilakukan');
         } catch (\Exception $e) {
             return back()
                 ->withInput()

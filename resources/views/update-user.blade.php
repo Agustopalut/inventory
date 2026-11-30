@@ -14,7 +14,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="mb-3">
-                            <label for="exampleInputEmail1" class="form-label">Nama user</label>
+                            <label for="exampleInputEmail1" class="form-label">Nama Pengguna</label>
                             <input type="text"
                                 class="form-control @error('name')
                             is-invalid
@@ -28,7 +28,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label for="exampleInputPassword1" class="form-label">Role</label>
+                            <label for="exampleInputPassword1" class="form-label">Peran</label>
                             <select name="role" class="form-select" id="">
                                 @foreach ($roles as $role)
                                     <option value="{{ $role->name }}" {{ $user->hasRole($role->name) ? 'selected' : '' }}>

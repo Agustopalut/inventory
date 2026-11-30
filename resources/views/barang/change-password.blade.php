@@ -12,17 +12,22 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 w-50">
-                        <label for="namaUser" class="form-label">Nama user </label>
+                        <label for="namaUser" class="form-label">Nama Pengguna </label>
                         <input type="text" class="form-control form-satuan" value="{{ Auth::user()->name }}"
                             id="namaUser" disabled readonly>
                     </div>
                     <div class="col-md-6 w-50">
-                        <label for="password" class="form-label">Kata Sandi </label>
+                        <label for="password" class="form-label">Kata Sandi Baru</label>
                         <input type="password"
                             class="form-control form-satuan @error('password')
                             is-invalid
                         @enderror "
                             name="password" id="password">
+                        @error('password')
+                            <div class="text-danger">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
                 </div>
                 <div class="row mt-5">
@@ -32,13 +37,18 @@
                             id="role" readonly disabled>
                     </div>
                     <div class="col-md-6">
-                        <label for="confirmPassword" class="form-label">Ulangi Kata Sandi </label>
+                        <label for="confirmPassword" class="form-label">Ulangi Kata Sandi Baru </label>
                         <input type="password"
                             class="form-control @error('password_confirmation')
                             is-invalid
                         @enderror "
                             name="password_confirmation" id="confirmPassword">
                     </div>
+                    @error('password_confirmation')
+                        <span class="invalid-feedback">
+                            {{ $message }}
+                        </span>
+                    @enderror
                 </div>
 
             </div>
