@@ -148,4 +148,13 @@ class BarangmasterController extends Controller
             ])->render()
         ]);
     }
+
+    public function detail($id) {
+        $data = Barangmaster::with('user')->where('id_barang',$id)->firstOrFail();
+
+        return view('barang.detail-barang-master',[
+            'title' => 'detail barang utama',
+            'data' => $data
+        ]);
+    }
 }

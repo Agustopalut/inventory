@@ -61,6 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/barang-master', [BarangmasterController::class, 'store']);
     Route::get('/barang-master/search', [BarangmasterController::class, 'search'])->name('barangmaster.search');
     Route::get('/input-barang-master', [BarangmasterController::class, 'input']);
+    Route::get('/barang-master/detail/{id}', [BarangmasterController::class, 'detail']);
     Route::get('/update/barang-master/{id}', [BarangmasterController::class, 'update']);
     Route::put('/update/barang-master/{id}', [BarangmasterController::class, 'edit']);
     Route::delete('/delete/barang-master/{id}', [BarangmasterController::class, 'destroy']);

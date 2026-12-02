@@ -15,7 +15,7 @@
                 <a href="/update/barang-master/{{ $barang->id_barang }}" class="btn btn-sm btn-primary">Ubah</a>
             @endcan
 
-            <a href="/details-barang-master/{{ $barang->id_barang }}" class="btn btn-sm btn-success">Lihat</a>
+            <a href="/barang-master/detail/{{ $barang->id_barang }}" class="btn btn-sm btn-success">Lihat</a>
             @can('delete-barang-master')
                 <form action="/delete/barang-master/{{ $barang->id_barang }}" method="post" class="d-inline">
                     @csrf
