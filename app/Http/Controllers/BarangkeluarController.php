@@ -23,7 +23,7 @@ class BarangkeluarController extends Controller
     {
         $data = BarangkeluarHeader::with('users')
             ->latest()
-            ->get();
+            ->paginate(10);
         return view('barang.barang-keluar', [
             'title' => 'barang keluar',
             'barangkeluar' => $data,

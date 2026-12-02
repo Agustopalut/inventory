@@ -47,8 +47,8 @@
                 </div>
 
                 <div class="row mt-5">
-                    <div class="col-md-4">
-                        <label for="approval" class="formlabel">Update status</label>
+                    <div class="col-md-6">
+                        <label for="approval" class="formlabel">Ubah status</label>
                         <select name="status" id=""
                             class="form-select mt-3 @error('status')
                             is-invalid
@@ -62,7 +62,10 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-                    <div class="col-md-8">
+                    <div class="col-md-6 mt-3">
+                        <label for="user">Diajukan Oleh</label>
+                        <input type="text" class="form-control" name="user" id="user"
+                            value="{{ $data->user->name }}" readonly>
                     </div>
                 </div>
             </div>

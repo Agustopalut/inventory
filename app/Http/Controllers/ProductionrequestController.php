@@ -7,6 +7,7 @@ use App\Models\History;
 use App\Models\ProductionRequestDetail;
 use App\Models\ProductionRequestHeader;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -40,7 +41,6 @@ class ProductionrequestController extends Controller
             'id_barang.*' => 'required|integer',
             'jumlah' => 'required|array',
             'jumlah.*' => 'required|integer',
-            'keterangan' => 'nullable',
             'tanggal_request' => 'required'
         ]);
 
@@ -58,14 +58,28 @@ class ProductionrequestController extends Controller
         try {
 
             DB::transaction(function () use ($request, $idBarang, $jumlah, $kode) {
-
                 ProductionRequestHeader::create([
                     'kd_production_request' => $kode,
                     'keterangan' => $request->keterangan,
                     'tanggal_request' => $request->tanggal_request,
                     'user_id' => Auth::id()
                 ]);
+
+                
                 foreach ($idBarang as $index => $item) {
+                        $jumlahDiminta = $jumlah[$index];
+                        $barang = Barangmaster::where('id_barang',$item)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+                        
+                        if($barang->stok < $jumlahDiminta) {
+                            throw new Exception("Stok tidak mencukupi " . " Barang : "
+                                . $barang->nama_barang . " Permintaan : " .
+                                $jumlahDiminta .
+                                " Stok yang tersedia : "
+                                .  rtrim(rtrim(number_format($barang->stok, 2, '.', ''), '0'), '.'));
+                        }
+
                     ProductionRequestDetail::create([
                         'kd_production_request' => $kode,
                         'id_barang' => $item,
@@ -81,7 +95,7 @@ class ProductionrequestController extends Controller
 
             });
 
-            return redirect('/production-request')->with('success','Data berhasil diinput');
+            return redirect('/production-request')->with('success','Data berhasil tambah');
             
         } catch (\Exception $e) {
             return back()
@@ -110,5 +124,19 @@ class ProductionrequestController extends Controller
         ]);
 
 
+    }
+
+    public function search(Request $request) {
+        $keyword = $request->keyword;
+
+        $productionRequest = ProductionRequestHeader::when($keyword !== '', fn($q) => $q->where('kd_production_request', 'like', "%{$keyword}%"))
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'html' => view('barang.table.table-production-request', [
+                'data' => $productionRequest
+            ])->render()
+        ]);
     }
 }

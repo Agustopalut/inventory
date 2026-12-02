@@ -6,7 +6,7 @@
         @method('PATCH')
         <div class="row align-middle">
             <div class="col-md-6">
-                <h1 class="mt-4">Perstujuan {{ $aksi }} Barang Keluar </h1>
+                <h1 class="mt-4">Persetujuan {{ $aksi }} Barang Keluar </h1>
             </div>
             <div class="col-md-6 text-end mt-4">
                 <button type="submit" class="btn btn-primary" name="submit">Simpan</button>
@@ -111,7 +111,7 @@
                 <thead>
                     <tr>
                         <th class="text-center">No</th>
-                        <th class="text-center">KD Barang masuk</th>
+                        <th class="text-center">Kode Barang masuk</th>
                         <th class="text-center">Nama barang</th>
                         <th class="text-center">Jumlah yang diambil</th>
                         <th class="text-center">Satuan</th>

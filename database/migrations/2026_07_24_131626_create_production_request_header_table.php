@@ -15,7 +15,7 @@ return new class extends Migration
            $table->string("kd_production_request")->primary();
             $table->dateTime('tanggal_request');
             $table->foreignId('user_id')->constrained('users');
-            $table->text('keterangan');
+            $table->text('keterangan')->nullable();
             $table->timestamps();
         });
     }

@@ -30,6 +30,11 @@
             @include('barang.table.table-barang-master')
         </tbody>
     </table>
+    <div class="mt-2 small-pagination">
+        
+        {{ $barangmaster->links() }}
+
+    </div>
 @endsection
 
 @push('scripts')
@@ -79,6 +84,16 @@
                 icon: 'success',
                 title: 'Berhasil',
                 text: "{{ session('success') }}",
+                confirmButtonColor: '#3085d6'
+            });
+        </script>
+    @endif
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal',
+                text: "{{ session('error') }}",
                 confirmButtonColor: '#3085d6'
             });
         </script>

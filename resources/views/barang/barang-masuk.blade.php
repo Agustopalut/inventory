@@ -32,6 +32,11 @@
             @include('barang.table.table-barang-masuk')
         </tbody>
     </table>
+    <div class="mt-2 small-pagination">
+        
+        {{ $barangmasuk->links() }}
+
+    </div>
 @endsection
 
 @push('scripts')

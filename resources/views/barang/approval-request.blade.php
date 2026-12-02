@@ -11,7 +11,7 @@
         <thead>
             <tr>
                 <th class="text-center" scope="col-md-2">Kode Transaksi</th>
-                <th class="text-center" scope="col-md-4">Diinput Oleh</th>
+                <th class="text-center" scope="col-md-4">Diajukan Oleh</th>
                 <th class="text-center" scope="col-md-2">Modul</th>
                 <th class="text-center" scope="col-md-2">Aksi</th>
                 <th class="text-center" scope="col-md-2">Tanggal Permintaan</th>

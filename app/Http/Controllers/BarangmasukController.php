@@ -21,7 +21,7 @@ class BarangmasukController extends Controller
     {
         $data = Barangmasuk::with('barang_master')
             ->latest()
-            ->get();
+            ->paginate(10);
         return view('barang.barang-masuk', [
             'title' => 'Barang Masuk',
             'barangmasuk' => $data,
@@ -110,7 +110,7 @@ class BarangmasukController extends Controller
                     ->exists();
 
                 if ($sudahDigunakan) {
-                    throw new Exception('Barang sudah digunakan transaksi barang keluar');
+                    throw new Exception('Barang tidak bisa dihapus. Barang sudah digunakan transaksi barang keluar');
                 }
 
                 ApprovalRequest::create([

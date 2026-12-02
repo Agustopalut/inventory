@@ -88,7 +88,7 @@
                     <th scope="col">Nama barang</th>
                     <th scope="col">Jumlah</th>
                     <th scope="col">Satuan</th>
-                    <th scope="col">Actions</th>
+                    <th scope="col">Aksi</th>
                 </tr>
             </thead>
             <tbody id="detailBarang">

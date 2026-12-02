@@ -8,9 +8,8 @@
             <a href="/detail/stok-opname/{{ $item->kd_opname }}" class="btn btn-success">Lihat</a>
 
             @can('delete-stok-opname')
-                <form action="/delete/stok-opname/{{ $item->kd_opname }}" class="d-inline" method="POST">
+                <form action="/delete/stok-opname/{{ $item->kd_opname }}" class="d-inline" method="GET">
                     @csrf
-                    @method('DELETE')
                     <button type="submit" class="btn btn-delete btn-danger">Hapus</button>
                 </form>
             @endcan

@@ -21,7 +21,7 @@ class StokopnameController extends Controller
         $data = StokOpnameHeader::with('user')
             ->withCount('stok_opname_detail')
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return view('barang.stok-opname', [
             'title' => 'stok opname',
@@ -47,14 +47,12 @@ class StokopnameController extends Controller
             'stok_fisik.*' => 'required',
             'stok_sistem' => 'required|array',
             'stok_sistem.*' => 'required',
-            'keterangan' => 'required',
             'tanggal_opname' => 'required'
         ], [
             'stok_fisik.required' => 'stok fisik wajib diisi',
             'stok_fisik.*.required' => 'setiap stok fisik wajib diisi',
             'stok_sistem.required' => 'stok sistem wajib diisi',
             'stok_sistem.*.required' => 'setiap stok sistem wajib diisi',
-            'keterangan.required' => 'keterangan wajib diisi',
             'tanggal_opname.required' => 'Tanggal opname wajib diisi'
         ]);
         try {

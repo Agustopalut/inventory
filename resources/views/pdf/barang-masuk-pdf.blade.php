@@ -32,7 +32,7 @@
         .garis {
             border-bottom: 1px solid #000;
             margin-bottom: 50px;
-            margin-top : 20px;
+            margin-top: 20px;
         }
 
         /* Judul laporan */
@@ -141,6 +141,9 @@
                 <th class="sisa">
                     Sisa
                 </th>
+                <th class="satuan">
+                    Satuan
+                </th>
 
                 <th class="harga">
                     Harga<br>
@@ -150,9 +153,8 @@
                 <th class="subtotal">
                     Subtotal
                 </th>
-
-                <th class="satuan">
-                    Satuan
+                <th class="user">
+                    Dicatat Oleh
                 </th>
             </tr>
         </thead>
@@ -160,14 +162,13 @@
         <tbody>
 
             @foreach ($barangMasuk as $item)
-
                 <tr>
                     <td>
                         {{ $item->kd_barang_masuk }}
                     </td>
 
                     <td>
-                        {{ \Carbon\Carbon::parse($item->tanggal_masuk)->format('d/m/Y') }}
+                        {{ \Carbon\Carbon::parse($item->tanggal_masuk)->format('d F Y') }}
                     </td>
 
                     <td>
@@ -178,8 +179,15 @@
                         {{ $item->jumlah }}
                     </td>
 
+                    <td class="text-center">
+                        @if (strtolower($item->barang_master->satuan) == 'kg')
+                            {{ rtrim(rtrim(number_format($item->sisa, 2, '.', ''), '0'), '.') }}
+                        @else
+                            {{ number_format($item->sisa, 0, ',', '.') }}
+                        @endif
+                    </td>
                     <td>
-                        {{ $item->sisa }}
+                        {{ $item->barang_master->satuan }}
                     </td>
 
                     <td>
@@ -187,14 +195,12 @@
                     </td>
 
                     <td>
-                        Rp{{ number_format($item->harga_satuan * $item->jumlah, 0, ',', '.') }}
+                        Rp{{ number_format($item->harga_satuan * $item->sisa, 0, ',', '.') }}
                     </td>
-
                     <td>
-                        {{ $item->barang_master->satuan }}
+                        {{ $item->user->name }}
                     </td>
                 </tr>
-
             @endforeach
 
         </tbody>

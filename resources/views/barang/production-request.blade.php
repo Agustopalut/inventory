@@ -11,7 +11,7 @@
         @endcan
 
         <div class="col-md-3">
-            <input type="text" class="form-control-md w-70 form-control left cari-user" placeholder="Cari...">
+            <input type="text" id="searchRequest" name="keyword" class="form-control-md w-70 form-control left cari-user" placeholder="Cari...">
         </div>
     </div>
     <table class="table mt-4">
@@ -20,48 +20,56 @@
                 <td class="text-center" scope="col-md-2">No</td>
                 <td class="text-center" scope="col-md-4">Kode Permintaan</td>
                 <td class="text-center" scope="col-md-2">Tanggal Permintaan</td>
-                <td class="text-center" scope="col-md-2">Total barang</td>
+                <td class="text-center" scope="col-md-2">Total Barang</td>
                 <td class="text-center" scope="col-md-2">Diajukan Oleh</td>
                 <td class="text-center" scope="col-md-2">Aksi</td>
             </tr>
         </thead>
-        <tbody>
-            @if ($data->isEmpty())
-                <tr class="text-center">
-                    <td colspan="5">Data masih kosong</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            @endif
-            @foreach ($data as $item)
-                <tr>
-                    <td class="text-center" scope="row">{{ $loop->iteration }}</td>
-                    <td class="text-center" scope="row">{{ $item->kd_production_request }}</td>
-                    <td class="text-center">
-                        {{ \Carbon\Carbon::parse($item->tanggal_request)->locale('id')->translatedFormat('d F Y, h:i: a') }}
-                    </td>
-                    <td class="text-center">{{ $item->production_request_detail->count() }}</td>
-                    <td class="text-center">{{ $item->user->name }}</td>
-                    <td class="text-center">
-                        <a href="{{ route('detail.production-request', ['id' => $item->kd_production_request]) }}"
-                            class="btn btn-success btn-sm">Details</a>
-                        <form action="{{ route('delete.production-request', ['id' => $item->kd_production_request]) }}"
-                            class="d-inline" method="post">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm btn-delete">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
-
+        <tbody id="tableProduction">
+            @include('barang.table.table-production-request')
         </tbody>
     </table>
 @endsection
 
 @push('scripts')
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const searchInput = document.getElementById('searchRequest');
+            const tableBody = document.getElementById('tableProduction');
+
+            let timeout = null;
+
+            searchInput.addEventListener('input', function() {
+
+                clearTimeout(timeout);
+
+                timeout = setTimeout(() => {
+
+                    const keyword = searchInput.value;
+
+                    fetch(
+                            `{{ route('production.search') }}?keyword=${encodeURIComponent(keyword)}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Terjadi kesalahan saat mencari data.');
+                            }
+
+                            return response.json();
+                        })
+                        .then(data => {
+                            tableBody.innerHTML = data.html;
+                        })
+                        .catch(error => {
+                            console.error("terjadi kesalahan : ",error);
+                        });
+
+                }, 300);
+
+            });
+
+        });
+    </script>
     @if (session('success'))
         <script>
             Swal.fire({

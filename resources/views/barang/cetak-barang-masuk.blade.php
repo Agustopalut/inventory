@@ -1,7 +1,7 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-5">Cetak Pdf Barang masuk</h1>
+    <h1 class="mt-5">Cetak Data Barang Masuk</h1>
     <form action="{{ route('filter.barang-masuk') }}" method="GET">
         @csrf
         <div class="row border">
@@ -39,7 +39,7 @@
                 </select>
             </div>
             <div class="col-md-2 container-bulan ms-3" id="containerTahun" style="display: none;">
-                <span class="ms-1">Pilih Bulan : </span>
+                <span class="ms-1">Pilih Tahun : </span>
                 <select name="tahun" class="form-select mt-2">
                     <option value="">Pilih Tahun</option>
                     @for ($tahun = 2025; $tahun <= date('Y'); $tahun++)
@@ -48,10 +48,10 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <button type="submit" class="btn btn-primary mt-4 ms-5">Preview</button>
+                <button type="submit" class="btn btn-primary mt-4 ms-5">Tampilkan</button>
             </div>
             <div class="col-md-2">
-                <button type="reset" class="btn btn-primary mt-4">Reset</button>
+                <button type="reset" class="btn btn-primary mt-4">kembali</button>
             </div>
         </div>
     </form>
@@ -67,16 +67,17 @@
                     <button type="submit" class="btn btn-primary">Cetak</button>
                 </form>
             </div>
-        @endif        
+        @endif
     </div>
     <table class="table mt-4">
         <thead>
             <tr>
-                <td class="text-center" scope="col-md-2">Kd barang masuk</td>
+                <td class="text-center" scope="col-md-2">Kode barang masuk</td>
                 <td class="text-center" scope="col-md-2">Tanggal masuk</td>
                 <td class="text-center" scope="col-md-4">Nama barang</td>
                 <td class="text-center" scope="col-md-2">Jumlah</td>
                 <td class="text-center" scope="col-md-2">Sisa</td>
+                <td class="text-center" scope="col-md-2">Satuan</td>
                 <td class="text-center" scope="col-md-2">Harga satuan</td>
                 <td class="text-center" scope="col-md-2">Subtotal</td>
             </tr>
@@ -102,9 +103,18 @@
                             {{ \Carbon\Carbon::parse($item->tanggal_masuk)->translatedFormat('d F Y') }}</td>
                         <td class="text-center">{{ $item->barang_master->nama_barang }}</td>
                         <td class="text-center">{{ $item->jumlah }}</td>
-                        <td class="text-center">{{ $item->sisa }}</td>
+                        <td class="text-center">
+                            @if (strtolower($item->barang_master->satuan) == 'kg')
+                                {{ rtrim(rtrim(number_format($item->sisa, 2, '.', ''), '0'), '.') }}
+                            @else
+                                {{ number_format($item->sisa, 0, ',', '.') }}
+                            @endif
+                        </td>
+                        <td class="text-center">{{ $item->barang_master->satuan  }}</td>
+                        
                         <td class="text-center">Rp{{ number_format($item->harga_satuan, 0, ',', '.') }}</td>
-                        <td class="text-center">Rp{{ number_format($item->harga_satuan * $item->jumlah, 0, ',', '.') }}</td>
+                        <td class="text-center">Rp{{ number_format($item->harga_satuan * $item->jumlah, 0, ',', '.') }}
+                        </td>
                     </tr>
                 @endforeach
             @endif
@@ -122,7 +132,7 @@
             });
         </script>
     @endif
-    
+
     @if (session('error'))
         <script>
             Swal.fire({

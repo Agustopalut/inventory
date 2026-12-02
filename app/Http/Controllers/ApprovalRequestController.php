@@ -40,7 +40,7 @@ class ApprovalRequestController extends Controller
         switch ($modul) {
             case 'barang-masuk':
                 // dd($id);
-                $barang = BarangMasukPending::with('barang_master')->where('kd_barang_masuk_pending', $id)->firstOrFail();
+                $barang = BarangMasukPending::with(['barang_master', 'user'])->where('kd_barang_masuk_pending', $id)->firstOrFail();
                 // dd($barang->barang_master);
                 $idRequest = ApprovalRequest::where('kd_transaksi_pending', $id)
                     ->where('aksi', $aksi)
@@ -242,7 +242,7 @@ class ApprovalRequestController extends Controller
 
                     History::create([
                         'user_id' => Auth::id(),
-                        'keterangan' => Auth::user()->name . "Menolak permintaan menghapus barang keluar dengan kode : " . $id,
+                        'keterangan' => Auth::user()->name . " Menolak permintaan menghapus barang keluar dengan kode : " . $id,
                         'tanggal' => Carbon::now()
                     ]);
                     return redirect('/approval-request')->with('success', "Data batal dihapus");
@@ -319,7 +319,7 @@ class ApprovalRequestController extends Controller
 
                     History::create([
                         'user_id' => Auth::id(),
-                        'keterangan' => Auth::user()->name . 'Menolak permintaan menambah Barang Masuk dengan kode : ' . $id_referensi,
+                        'keterangan' => Auth::user()->name . ' Menolak permintaan menambah Barang Masuk dengan kode : ' . $id_referensi,
                         'tanggal' => Carbon::now()
                     ]);
 
@@ -338,7 +338,7 @@ class ApprovalRequestController extends Controller
                 // approved update
                 $itemPending = BarangMasukPending::find($id_referensi);
                 $barangMasuk = Barangmasuk::find($id_referensi);
-                $barangMaster = Barangmaster::where('id_barang',$barangMasuk->id_barang);
+                $barangMaster = Barangmaster::where('id_barang', $barangMasuk->id_barang);
                 $getApproval = ApprovalRequest::where('kd_transaksi_pending', $id_referensi);
                 $validate = $request->validate(
                     [
@@ -357,7 +357,7 @@ class ApprovalRequestController extends Controller
 
                 $sisaBaru = $jumlahBaru - $totalKeluar;
                 $selisih = $jumlahBaru - $jumlahLama;
-                $barangMaster->increment('stok',$selisih);
+                $barangMaster->increment('stok', $selisih);
 
                 $barangMasuk->update([
                     'jumlah' => $itemPending->jumlah,
@@ -405,13 +405,17 @@ class ApprovalRequestController extends Controller
             }
         } else {
             if ($validate['status'] === 'Disetujui') {
-
                 try {
-                    DB::transaction(function () use ($request,$id_referensi,$validate,$aksi) {
+                    DB::transaction(function () use ($request, $id_referensi, $validate, $aksi) {
 
                         $barangMasuk = Barangmasuk::with('barang_master')->where('kd_barang_masuk', $id_referensi)->firstOrFail();
-                        $namaBarang = $barangMasuk->barang_master->nama_barang;
+                        $barangMaster = Barangmaster::where('id_barang', $barangMasuk->id_barang)->firstOrFail();
+                        $namaBarang = $barangMaster->nama_barang;
                         $barangMasukPending = BarangmasukPending::where('kd_barang_masuk_pending', $id_referensi)->firstOrFail();
+
+                        $barangMaster->stok -= $barangMasuk->jumlah;
+
+                        $barangMaster->save();
 
                         $barangMasuk->delete();
                         $barangMasukPending->delete();
@@ -431,6 +435,8 @@ class ApprovalRequestController extends Controller
 
                         return redirect('/approval-request')->with('success', 'Barang masuk berhasil dihapus');
                     });
+
+                    return redirect('/approval-request')->with('success', 'Barang masuk berhasil dihapus');
                 } catch (\Exception $e) {
                     return redirect('/barang-masuk')->with('error', $e->getMessage());
                 }
@@ -525,7 +531,7 @@ class ApprovalRequestController extends Controller
 
                     History::create([
                         'user_id' => Auth::id(),
-                        'keterangan' => Auth::user()->name . 'Menolak permintaan menambah stok opname dengan kode : ' . $id,
+                        'keterangan' => Auth::user()->name . ' Menolak permintaan menambah stok opname dengan kode : ' . $id,
                         'tanggal' => Carbon::now()
                     ]);
 

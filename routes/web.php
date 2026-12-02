@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/delete/barang-master/{id}', [BarangmasterController::class, 'destroy']);
     Route::get('/cetak/barang-master', [BarangmasterController::class, 'cetak']);
     Route::get('/print/barang-master', [PdfController::class, 'barang_master'])->name('print.barang-master');
-    
+
 
 
 
@@ -83,16 +83,18 @@ Route::middleware('auth')->group(function () {
     Route::get('/input/stok-opname', [StokopnameController::class, 'input']);
     Route::post('/input/stok-opname', [StokopnameController::class, 'store']);
     Route::get('/detail/stok-opname/{id}', [StokopnameController::class, 'detail']);
-    Route::post('/delete/stok-opname/{id}', [StokopnameController::class, 'delete']);
+    Route::get('/delete/stok-opname/{id}', [StokopnameController::class, 'delete']);
     Route::get('/cetak/stok-opname/', [StokopnameController::class, 'cetak'])->name('cetak.stok-opname');
     Route::get('/cetak/stok-opname/filter', [StokopnameController::class, 'filter'])->name('filter.stok-opname');
     Route::get('/cetak/stok-opname/pdf', [PdfController::class, 'stok_opname'])->name('print.stok-opname');
 
     Route::get('/production-request', [ProductionrequestController::class, 'index'])->name('production-request.index');
+    Route::get('/production-request/search', [ProductionrequestController::class, 'search'])->name('production.search');
     Route::get('/input/production-request', [ProductionrequestController::class, 'input']);
     Route::post('/input/production-request', [ProductionrequestController::class, 'store']);
     Route::delete('/delete/production-request/{id}', [ProductionrequestController::class, 'delete'])->name('delete.production-request');
     Route::get('/detail/production-request/{id}', [ProductionrequestController::class, 'detail'])->name('detail.production-request');
+
 
     Route::get('/change-password', [UserController::class, 'changePassword'])->name('change-password');
     Route::post('/change-password', [UserController::class, 'storePassword'])->name('change-password');

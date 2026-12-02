@@ -104,6 +104,7 @@
                 <th style="width: 12%;">Stok sistem</th>
                 <th style="width: 12%;">stok fisik</th>
                 <th style="width: 12%;">Selisih</th>
+                <th style="width: 12%;">Satuan</th>
                 <th style="width: 9%;">Keterangan</th>
                 <th style="width: 12%;">Dicatat Oleh </th>
             </tr>
@@ -160,6 +161,9 @@
                                 {{ $detail->stok_fisik - $detail->stok_sistem ?? '-' }}
                             </td>
                         @endif
+                        <td>
+                            {{ $barangMaster->satuan }}
+                        </td>
                         <td>
                             {{ $header->keterangan }}
                         </td>

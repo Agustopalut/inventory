@@ -44,6 +44,7 @@ class RolePermissionSeeder extends Seeder
 
         Permission::create(['name' => 'melihat-production-request']);
         Permission::create(['name' => 'input-production-request']);
+        Permission::create(['name' => 'delete-production-request']);
 
         Permission::create(['name' => 'cetak-pdf']);
 
@@ -105,6 +106,7 @@ class RolePermissionSeeder extends Seeder
 
         $roleProduction->givePermissionTo('input-production-request');
         $roleProduction->givePermissionTo('melihat-production-request');
+        $roleProduction->givePermissionTo('delete-production-request');
         
     }
 }

@@ -15,7 +15,7 @@
         <input type="hidden" name="id_request" value="{{ $id_request }}">
         <div class="row mt-1">
             <div class="col-md-2">
-                <span>Kd Transaksi</span>
+                <span>Kode Transaksi</span>
             </div>
             <div class="col-sm-1">
                 <span>:</span>
@@ -126,7 +126,6 @@
                             @endif
                             <td><input type="text" value="{{ $item->barang_master->satuan }}" readonly></td </tr>
                     @endforeach
-
                 </tbody>
             </table>
         </div>

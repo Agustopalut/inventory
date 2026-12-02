@@ -1,7 +1,7 @@
 @extends('layout.home')
 
 @section('content')
-    <h1 class="mt-5">Cetak Pdf Stok opname</h1>
+    <h1 class="mt-5">Cetak Data Stok Opname</h1>
     <form action="{{ route('filter.stok-opname') }}" method="GET">
         @csrf
         <div class="row border">
@@ -39,7 +39,7 @@
                 </select>
             </div>
             <div class="col-md-2 container-bulan ms-3" id="containerTahun" style="display: none;">
-                <span class="ms-1">Pilih Bulan : </span>
+                <span class="ms-1">Pilih Tahun : </span>
                 <select name="tahun" class="form-select mt-2">
                     <option value="">Pilih Tahun</option>
                     @for ($tahun = 2025; $tahun <= date('Y'); $tahun++)
@@ -48,10 +48,10 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <button type="submit" class="btn btn-primary mt-4 ms-5">Preview</button>
+                <button type="submit" class="btn btn-primary mt-4 ms-5">Tampilkan</button>
             </div>
             <div class="col-md-2">
-                <button type="reset" class="btn btn-primary mt-4">Reset</button>
+                <button type="reset" class="btn btn-primary mt-4">Kembali</button>
             </div>
         </div>
     </form>

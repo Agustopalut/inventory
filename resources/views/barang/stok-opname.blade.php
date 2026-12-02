@@ -27,6 +27,12 @@
             @include('barang.table.table-stok-opname')
         </tbody>
     </table>
+
+    <div class="mt-2 small-pagination">
+        
+        {{ $stokopname->links() }}
+
+    </div>
 @endsection
 @push('scripts')
     <script>

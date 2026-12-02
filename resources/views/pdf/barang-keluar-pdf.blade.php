@@ -104,7 +104,7 @@
                 <th style="width: 12%;">Harga Satuan</th>
                 <th style="width: 12%;">Subtotal</th>
                 <th style="width: 9%;">Satuan</th>
-                <th style="width: 12%;">Diinput oleh</th>
+                <th style="width: 12%;">Dicatat oleh</th>
             </tr>
         </thead>
 
@@ -134,7 +134,7 @@
                             </td>
 
                             <td rowspan="{{ $jumlahDetail }}">
-                                {{ \Carbon\Carbon::parse($header->tanggal_keluar)->format('d-m-Y') }}
+                                {{ \Carbon\Carbon::parse($header->tanggal_keluar)->format('d F Y') }}
                             </td>
                         @endif
 

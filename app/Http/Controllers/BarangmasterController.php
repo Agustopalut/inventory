@@ -13,7 +13,7 @@ class BarangmasterController extends Controller
     public function index()
     {
 
-        $barang = Barangmaster::all();
+        $barang = Barangmaster::paginate(10);
         return view('barang.barang-master', [
             'title' => 'Barang Utama',
             'barangmaster' => $barang
@@ -104,6 +104,13 @@ class BarangmasterController extends Controller
     public function destroy($id)
     {
         $barang = Barangmaster::findOrFail($id);
+
+        $sudahDigunakan = $barang->barang_masuk()->exists() || $barang->stok_opname_detail()->exists();
+
+        if($sudahDigunakan) {
+             return redirect('/barang-master')
+            ->with('error', 'Barang tidak dapat dihapus karena sudah memiliki transaksi barang masuk atau barang keluar atau stok opname.');
+        }
         $namaBarang = $barang->nama_barang;
         $barang->delete();
 
