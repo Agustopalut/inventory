@@ -3,7 +3,7 @@
 @section('content')
         <div class="row align-middle">
             <div class="col-md-6">
-                <h1 class="mt-4">Detail production request</h1>
+                <h1 class="mt-4">Detail Permintaan Produksi</h1>
             </div>
             <div class="col-md-6 text-end mt-4">
                 <a href="/production-request" class="btn btn-primary">Kembali</a>
@@ -11,7 +11,7 @@
         </div>
         <div class="row mt-2">
             <div class="col-md-2">
-                <span>Kode</span>
+                <span>Kode Permintaan</span>
             </div>
             <div class="col-sm-1">
                 <span>:</span>
@@ -24,21 +24,21 @@
         </div>
         <div class="row mt-2">
             <div class="col-md-2">
-                <span>Tanggal request</span>
+                <span>Tanggal Permintaan</span>
             </div>
             <div class="col-sm-1">
                 <span>:</span>
             </div>
             <div class="col-md-4">
-                <input type="datetime-local" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
-                    readonly value="{{ $itemHeader->tanggal_request }}">
+                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                    readonly value="{{ \Carbon\Carbon::parse($itemHeader->tanggal_request)->locale('id')->translatedFormat('d F Y, h:i : a') }}">
             </div>
             <div class="col-md-5"></div>
         </div>
         {{-- user --}}
         <div class="row mt-2">
             <div class="col-md-2">
-                <span>User</span>
+                <span>Diajukan Oleh</span>
             </div>
             <div class="col-sm-1">
                 <span>:</span>
@@ -73,12 +73,11 @@
                     <tr>
                         <th class="text-center">No</th>
                         <th class="text-center">Nama barang</th>
-                        <th class="text-center">Jumlah yang diambil</th>
+                        <th class="text-center">Jumlah Yang Diminta</th>
                         <th class="text-center">Satuan</th>
                     </tr>
                 </thead>
                 <tbody>
-
                     @foreach ($itemDetail as $item)
                         <tr>
                             <th class="text-center">{{ $loop->iteration }}</th>

@@ -40,7 +40,7 @@ class ProductionrequestController extends Controller
             'id_barang' => 'required|array',
             'id_barang.*' => 'required|integer',
             'jumlah' => 'required|array',
-            'jumlah.*' => 'required|integer',,
+            'jumlah.*' => 'required|integer',
             'keterangan' => 'nullable',
             'tanggal_request' => 'required'
         ]);
@@ -73,7 +73,7 @@ class ProductionrequestController extends Controller
                         ->lockForUpdate()
                         ->firstOrFail();
 
-                    $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 10;
+                    $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 15;
                     $sisastok = $barang->stok - $jumlahDiminta;
 
                     if ($sisastok < $minimumstok) {

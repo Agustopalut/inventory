@@ -3,7 +3,7 @@
         <td class="text-center" scope="row">{{ $loop->iteration }}</td>
         <td class="text-center" scope="row">{{ $item->kd_production_request }}</td>
         <td class="text-center">
-            {{ \Carbon\Carbon::parse($item->tanggal_request)->locale('id')->translatedFormat('d F Y, h:i : ' . strtoupper('a')) }}
+            {{ \Carbon\Carbon::parse($item->tanggal_request)->locale('id')->translatedFormat('d F Y, h:i : a') }}
         </td>
         <td class="text-center">{{ $item->production_request_detail->count() }}</td>
         <td class="text-center">{{ $item->user->name }}</td>
