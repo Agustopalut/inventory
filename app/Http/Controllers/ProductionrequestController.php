@@ -40,7 +40,8 @@ class ProductionrequestController extends Controller
             'id_barang' => 'required|array',
             'id_barang.*' => 'required|integer',
             'jumlah' => 'required|array',
-            'jumlah.*' => 'required|integer',
+            'jumlah.*' => 'required|integer',,
+            'keterangan' => 'nullable',
             'tanggal_request' => 'required'
         ]);
 
