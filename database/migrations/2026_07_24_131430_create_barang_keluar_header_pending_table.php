@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string("kd_barang_keluar_pending")->primary();
             $table->date('tanggal_keluar');
             $table->foreignId('user_id')->constrained('users');
-            $table->text('keterangan');
+            $table->text('keterangan')->nullable();
             $table->string('tujuan');
             $table->timestamps();
         });

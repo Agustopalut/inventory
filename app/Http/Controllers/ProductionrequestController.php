@@ -17,8 +17,8 @@ class ProductionrequestController extends Controller
     public function index()
     {
         $data = ProductionRequestHeader::with(['production_request_detail', 'user'])
-                ->orderBy('tanggal_request','desc')
-                ->get();
+            ->orderBy('tanggal_request', 'desc')
+            ->get();
 
         return view('barang.production-request', [
             'title' => 'production request',
@@ -54,7 +54,7 @@ class ProductionrequestController extends Controller
             $nomor = 1;
         }
         $kode = 'RP' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
-        
+
         try {
 
             DB::transaction(function () use ($request, $idBarang, $jumlah, $kode) {
@@ -65,20 +65,39 @@ class ProductionrequestController extends Controller
                     'user_id' => Auth::id()
                 ]);
 
-                
+
                 foreach ($idBarang as $index => $item) {
-                        $jumlahDiminta = $jumlah[$index];
-                        $barang = Barangmaster::where('id_barang',$item)
+                    $jumlahDiminta = $jumlah[$index];
+                    $barang = Barangmaster::where('id_barang', $item)
                         ->lockForUpdate()
                         ->firstOrFail();
-                        
-                        if($barang->stok < $jumlahDiminta) {
-                            throw new Exception("Stok tidak mencukupi " . " Barang : "
-                                . $barang->nama_barang . " Permintaan : " .
-                                $jumlahDiminta .
-                                " Stok yang tersedia : "
-                                .  rtrim(rtrim(number_format($barang->stok, 2, '.', ''), '0'), '.'));
-                        }
+
+                    $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 10;
+                    $sisastok = $barang->stok - $jumlahDiminta;
+
+                    if ($sisastok < $minimumstok) {
+                        throw new Exception(
+                            "Barang tidak dapat dikeluarkan. Barang "
+                                . $barang->nama_barang
+                                . " sudah mencapai batas minimum stok. "
+                                . "Minimum stok: "
+                                . $minimumstok
+                                . " "
+                                . $barang->satuan
+                                . ", sisa stok setelah pengeluaran: "
+                                . $sisastok
+                                . " "
+                                . $barang->satuan
+                        );
+                    }
+
+                    if ($barang->stok < $jumlahDiminta) {
+                        throw new Exception("Stok tidak mencukupi " . " Barang : "
+                            . $barang->nama_barang . " Permintaan : " .
+                            $jumlahDiminta .
+                            " Stok yang tersedia : "
+                            .  rtrim(rtrim(number_format($barang->stok, 2, '.', ''), '0'), '.'));
+                    }
 
                     ProductionRequestDetail::create([
                         'kd_production_request' => $kode,
@@ -92,41 +111,40 @@ class ProductionrequestController extends Controller
                     'keterangan' => Auth::user()->name . ' Menginput production request dengan kode :' . $kode,
                     'tanggal' => Carbon::now()
                 ]);
-
             });
 
-            return redirect('/production-request')->with('success','Data berhasil tambah');
-            
+            return redirect('/production-request')->with('success', 'Data berhasil tambah');
         } catch (\Exception $e) {
             return back()
                 ->withInput()
-                ->with('error',$e->getMessage());
+                ->with('error', $e->getMessage());
         }
     }
 
-    public function delete($id) {
-        ProductionRequestDetail::where('kd_production_request',$id)->delete();
-        $header = ProductionRequestHeader::where('kd_production_request',$id)->firstOrFail();
+    public function delete($id)
+    {
+        ProductionRequestDetail::where('kd_production_request', $id)->delete();
+        $header = ProductionRequestHeader::where('kd_production_request', $id)->firstOrFail();
         $header->delete();
 
-        return redirect('/production-request')->with('success','Data berhasil dihapus');
+        return redirect('/production-request')->with('success', 'Data berhasil dihapus');
     }
 
-    public function detail($id) {
-        $itemHeader = ProductionRequestHeader::with(['production_request_detail.barang_master','user'])
-                    ->where('kd_production_request',$id)
-                    ->firstOrFail();
+    public function detail($id)
+    {
+        $itemHeader = ProductionRequestHeader::with(['production_request_detail.barang_master', 'user'])
+            ->where('kd_production_request', $id)
+            ->firstOrFail();
 
-        return view('barang.detail-production-request',[
+        return view('barang.detail-production-request', [
             'title' => 'Detai production request',
             'itemHeader' => $itemHeader,
             'itemDetail' => $itemHeader->production_request_detail
         ]);
-
-
     }
 
-    public function search(Request $request) {
+    public function search(Request $request)
+    {
         $keyword = $request->keyword;
 
         $productionRequest = ProductionRequestHeader::when($keyword !== '', fn($q) => $q->where('kd_production_request', 'like', "%{$keyword}%"))

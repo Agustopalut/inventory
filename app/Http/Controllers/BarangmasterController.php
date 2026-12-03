@@ -32,7 +32,7 @@ class BarangmasterController extends Controller
 
         $validated = $request->validate([
             'nama_barang' => 'required|regex:/^[\pL\pN\s.-]+$/u|string|max:100|min:3',
-            'satuan' => 'required',
+            'satuan' => 'required|string',
         ], [
             'nama_barang.required' => 'nama barang wajib diisi',
             'nama_barang.regex' => "Masukan nama barang dengan benar, tidak boleh menggunakan simbol atau angka",

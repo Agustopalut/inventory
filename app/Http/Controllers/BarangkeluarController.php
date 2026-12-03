@@ -101,6 +101,27 @@ class BarangkeluarController extends Controller
                     $barang = Barangmaster::where('id_barang', $id_barang)
                         ->lockForUpdate()
                         ->firstOrFail();
+                    $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 10;
+
+                    $sisastok = $totalStok - $jumlahDiminta;
+
+                    if ($sisastok < $minimumstok) {
+                        throw new Exception(
+                            "Barang tidak dapat dikeluarkan. Barang "
+                                . $barang->nama_barang
+                                . " sudah mencapai batas minimum stok. "
+                                . "Minimum stok: "
+                                . $minimumstok
+                                . " "
+                                . $barang->satuan
+                                . ", sisa stok setelah pengeluaran: "
+                                . $sisastok
+                                . " "
+                                . $barang->satuan
+                        );
+                    }
+
+
                     if ($totalStok < $jumlahDiminta) {
                         // jika stok nya tidak cukup
                         throw new Exception(

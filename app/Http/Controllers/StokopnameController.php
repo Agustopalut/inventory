@@ -48,6 +48,7 @@ class StokopnameController extends Controller
             'stok_sistem' => 'required|array',
             'stok_sistem.*' => 'required',
             'tanggal_opname' => 'required'
+            'keterangan' => 'nullable'
         ], [
             'stok_fisik.required' => 'stok fisik wajib diisi',
             'stok_fisik.*.required' => 'setiap stok fisik wajib diisi',
