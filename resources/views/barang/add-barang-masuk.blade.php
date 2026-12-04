@@ -35,7 +35,7 @@
                 <div class="row mt-5">
                     <div class="col-md-6">
                         <label for="hargaSatuan" class="form-label">Harga satuan </label>
-                        <input type="text"
+                        <input type="number"
                             class="form-control @error('harga_satuan') is-invalid
                         @enderror "
                             name="harga_satuan" value="{{ old('harga_satuan') }}" id="hargaSatuan">
@@ -47,10 +47,10 @@
                     </div>
                     <div class="col-md-6">
                         <label for="jumlahBarang" class="form-label">Jumlah Masuk </label>
-                        <input type="text"
+                        <input type="number"
                             class="form-control @error('jumlah') is-invalid
                         @enderror"
-                            name="jumlah" value="{{ old('jumlah') }}" id="jumlahBarang">
+                            name="jumlah" step="0.01" min="0.01" value="{{ old('jumlah') }}" id="jumlahBarang">
                         @error('jumlah')
                             <div class="invalid-feedback">
                                 {{ $message }}

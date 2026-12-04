@@ -100,12 +100,13 @@
             <tr>
                 <th style="width: 11%;">Kode opname</th>
                 <th style="width: 10%;">Tanggal Opname</th>
+                <th style="width: 9%;">Keterangan</th>
                 <th style="width: 13%;">Nama Barang</th>
                 <th style="width: 12%;">Stok sistem</th>
                 <th style="width: 12%;">stok fisik</th>
                 <th style="width: 12%;">Selisih</th>
                 <th style="width: 12%;">Satuan</th>
-                <th style="width: 9%;">Keterangan</th>
+
                 <th style="width: 12%;">Dicatat Oleh </th>
             </tr>
         </thead>
@@ -132,6 +133,9 @@
 
                             <td rowspan="{{ $jumlahDetail }}">
                                 {{ \Carbon\Carbon::parse($header->tangga_opname)->translatedFormat('d F Y') }}
+                            </td>
+                            <td rowspan="{{ $jumlahDetail }}">
+                                {{ $header->keterangan }}
                             </td>
                         @endif
 
@@ -164,9 +168,7 @@
                         <td>
                             {{ $barangMaster->satuan }}
                         </td>
-                        <td>
-                            {{ $header->keterangan }}
-                        </td>
+
                         @if ($loop->first)
                             <td rowspan="{{ $jumlahDetail }}">
                                 {{ $header->user->name ?? '-' }}

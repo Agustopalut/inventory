@@ -7,7 +7,8 @@
         <div class="row border">
             <div class="col-md-2">
                 <span class="ms-1">Jenis Laporan</span>
-                <select name="laporan" id="jenisLaporan" class="form-select mt-2 mb-2">
+                <select name="laporan" id="jenisLaporan" class="form-select mt-2 mb-2 @error('laporan') is-invalid
+                @enderror">
                     <option value="">Jenis laporan</option>
                     <option value="harian">Harian</option>
                     <option value="bulan">Bulan</option>
@@ -15,11 +16,13 @@
             </div>
             <div class="col-md-2 tanggal-awal" id="tanggalAwal" style="display: none">
                 <span class="ms-1">Tanggal awal</span>
-                <input type="date" class="form-control mt-2 mb-2" name="tanggal_awal">
+                <input type="date" class="form-control mt-2 mb-2 @error('filterFirst')
+                @enderror" name="tanggal_awal">
             </div>
             <div class="col-md-2 tanggal-akhir" id="tanggalAkhir" style="display: none">
                 <span class="ms-1">Tanggal akhir</span>
-                <input type="date" class="form-control mt-2 mb-2" name="tanggal_akhir">
+                <input type="date" class="form-control mt-2 mb-2 @error('filterSecond')
+                @enderror" name="tanggal_akhir">
             </div>
             <div class="col-md-2 container-bulan ms-3" id="containerBulan" style="display: none;">
                 <span class="ms-1">Pilih Bulan : </span>

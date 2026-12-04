@@ -37,7 +37,7 @@
                 <div class="row mt-5">
                     <div class="col-md-6">
                         <label for="jumlah" class="form-label">Jumlah yang diminta </label>
-                        <input type="text" class="form-control @error('jumlah.0') is-invalid @enderror" name="jumlah[]" id="jumlah">
+                        <input type="number" class="form-control step="0.01" min="0.01" @error('jumlah.0') is-invalid @enderror" name="jumlah[]" id="jumlah">
                     </div>
                     <div class="col-md-6">
                         <label for="keterangan" class="form-label">Keterangan </label>

@@ -24,7 +24,7 @@ class StokopnameController extends Controller
             ->paginate(10);
 
         return view('barang.stok-opname', [
-            'title' => 'stok opname',
+            'title' => 'Stok opname',
             'stokopname' => $data
         ]);
     }
@@ -33,7 +33,7 @@ class StokopnameController extends Controller
 
         $item = Barangmaster::all();
         return view('barang.add-stok-opname', [
-            'title' => 'input stok opname',
+            'title' => 'Tambah stok opname',
             'item' => $item
         ]);
     }

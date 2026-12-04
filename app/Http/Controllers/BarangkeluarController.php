@@ -25,7 +25,7 @@ class BarangkeluarController extends Controller
             ->latest()
             ->paginate(10);
         return view('barang.barang-keluar', [
-            'title' => 'barang keluar',
+            'title' => 'Barang keluar',
             'barangkeluar' => $data,
         ]);
     }
@@ -35,7 +35,7 @@ class BarangkeluarController extends Controller
         $master = Barangmaster::all();
 
         return view('barang.add-barang-keluar', [
-            'title' => 'input barang keluar',
+            'title' => 'Tambah barang keluar',
             'barang' => $master
         ]);
     }

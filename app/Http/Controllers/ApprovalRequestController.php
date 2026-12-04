@@ -50,7 +50,7 @@ class ApprovalRequestController extends Controller
                 $subTotal = $barang->harga_satuan * $barang->jumlah;
                 $hargaTotal = 'Rp' . number_format($subTotal, 0, ',', '.');
                 return view('barang.update-approval-barang-masuk', [
-                    'title' => 'update approval barang masuk',
+                    'title' => 'Ubah status barang masuk',
                     'data' => $barang,
                     'id_referensi' => $idRequest,
                     'subTotal' => $hargaTotal,
@@ -63,7 +63,7 @@ class ApprovalRequestController extends Controller
                 $barangDetailPending = BarangkeluarDetailPending::with('barang_masuk.barang_master')->where('kd_barang_keluar_pending', $id)->get();
 
                 return view('barang.update-approval-barang-keluar', [
-                    'title' => 'update approval barang keluar',
+                    'title' => 'Ubah status barang keluar',
                     'aksi' => $aksi,
                     'id_request' => $idrequest,
                     'kode' => $barangHeaderPending->kd_barang_keluar_pending,
@@ -81,7 +81,7 @@ class ApprovalRequestController extends Controller
                 // dd($opnameDetail->barang_master);
 
                 return view('barang.update-approval-stok-opname', [
-                    'title' => 'update approval stok opname',
+                    'title' => 'Ubah Status stok opname',
                     'aksi' => $aksi,
                     'id_request' => $idrequest,
                     'id' => $id,

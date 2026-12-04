@@ -142,7 +142,7 @@ class BarangmasukController extends Controller
         $total = 'Rp' . number_format($subtotal, 0, ',', '.');
 
         return view('barang.update-barang-masuk', [
-            'title' => 'update barang masuk',
+            'title' => 'Ubah Barang Masuk',
             'barang' => $barang,
             'subtotal' => $total
         ]);
@@ -218,6 +218,8 @@ class BarangmasukController extends Controller
     {
         // dd([$request->bulan,$request->tahun]);
         $query = Barangmasuk::with(['barang_master', 'user']);
+        $filterFirst ="";
+        $filterSecond="";
         if ($request->laporan === 'harian') {
             $request->validate([
                 'tanggal_awal' => 'required|date',
@@ -245,7 +247,7 @@ class BarangmasukController extends Controller
         }
 
         $data = $query
-            ->orderBy('tanggal_masuk', 'asc')
+            ->orderBy('tanggal_masuk', 'desc')
             ->get();
 
         if ($data->isEmpty()) {

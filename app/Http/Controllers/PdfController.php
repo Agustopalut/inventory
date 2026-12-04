@@ -23,11 +23,21 @@ class PdfController extends Controller
 
     public function barang_masuk(Request $request)
     {
+
+        $validated = $request->validate([
+            'laporan' => 'required',
+
+        ], [
+            'laporan.required' => 'Jenis Laporan Wajib Diisi',
+        ]);
         $query = Barangmasuk::with(['barang_master', 'user']);
-        if ($request->laporan === 'harian') {
+        if ($validated['laporan'] === 'harian') {
             $request->validate([
                 'filterFirst' => 'required|date',
                 'filterSecond' => 'required|date|after_or_equal:filterFirst'
+            ],[
+                'filterFirst.required' => 'Tanggal awal wajib diisi',
+                'filterSecond' => 'Tanggal akhir wajib diisi'
             ]);
 
             $query
@@ -38,6 +48,9 @@ class PdfController extends Controller
             $request->validate([
                 'filterFirst' => 'required|integer|between:1,12',
                 'filterSecond' => 'required|integer'
+            ],[
+                 'filterFirst.required' => 'Bulan wajib diisi',
+                'filterSecond' => 'Tahun wajib diisi'
             ]);
 
             $query
@@ -120,7 +133,6 @@ class PdfController extends Controller
             $query
                 ->whereDate('tangga_opname', '>=', $request->filterFirst)
                 ->whereDate('tangga_opname', '<=', $request->filterSecond);
-
         } else if ($request->laporan === 'bulan') {
 
             $request->validate([
@@ -131,7 +143,6 @@ class PdfController extends Controller
             $query
                 ->whereMonth('tangga_opname', $request->filterFirst)
                 ->whereYear('tangga_opname', $request->filterSecond);
-
         }
 
 
@@ -150,8 +161,5 @@ class PdfController extends Controller
         ]);
 
         return $pdf->stream('stok-opname.pdf');
-    
-
-
     }
 }

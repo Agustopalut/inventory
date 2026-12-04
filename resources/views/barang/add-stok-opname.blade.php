@@ -45,10 +45,10 @@
                         <th scope="row">{{ $loop->iteration }}</th>
                         <td><input type="text" value="{{ $data->nama_barang }}" class="form-control form-control-sm"
                                 readonly></td>
-                        <td><input type="text" name="stok_sistem[]" step="0.01"
+                        <td><input type="number" name="stok_sistem[]" step="0.01"
     min="0.01" value="{{ $data->satuan === 'Kg' ? rtrim(rtrim(number_format($data->stok, 2, '.', ''), '0'), '.') : (int)$data->stok }}"
                                 class="form-control form-control-sm" readonly></td>
-                        <td><input type="text" step="0.01"
+                        <td><input type="number" step="0.01"
     min="0.01" name="stok_fisik[]"
                                 class="form-control form-control-sm @error('stok_fisik.'. $index)
                             is-invalid

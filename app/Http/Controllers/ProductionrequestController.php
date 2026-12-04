@@ -21,7 +21,7 @@ class ProductionrequestController extends Controller
             ->get();
 
         return view('barang.production-request', [
-            'title' => 'production request',
+            'title' => 'Permintaan Produksi',
             'data' => $data
         ]);
     }
@@ -29,7 +29,7 @@ class ProductionrequestController extends Controller
     {
         $barang = Barangmaster::all();
         return view('barang.add-production-request', [
-            'title' => 'add production request',
+            'title' => 'Tambah Permintaan Produksi',
             'barang' => $barang
         ]);
     }
@@ -138,7 +138,7 @@ class ProductionrequestController extends Controller
             ->firstOrFail();
 
         return view('barang.detail-production-request', [
-            'title' => 'Detai production request',
+            'title' => 'Detai Permintaan Produksi',
             'itemHeader' => $itemHeader,
             'itemDetail' => $itemHeader->production_request_detail
         ]);
