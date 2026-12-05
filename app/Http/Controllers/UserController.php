@@ -62,10 +62,23 @@ class UserController extends Controller
     public function delete($id)
     {
 
-        $user = User::where('id', $id)->firstOrFail();
-        $user->delete();
 
-        return redirect('/users')->with('success', "Pengguna berhasil dihapus");
+        try {
+            $user = User::where('id', $id)->firstOrFail();
+
+            $sudahDigunakan = $user->Barangmaster()->exists() || $user->Barangmasuk()->exists() || $user->BarangkeluarHeader()->exists() || $user->StokopnameHeader()->exists();
+
+            if ($sudahDigunakan) {
+                throw new Exception("Pengguna tidak bisa dihapus, karena ada riwayat aktivitas pada sistem");
+            }
+
+            $user->delete();
+
+            return redirect('/users')->with('success', "Pengguna berhasil dihapus");
+        } catch (\Exception $e) {
+            return back()
+                    ->with('error', $e->getMessage());
+        }
     }
 
     public function update($id)
@@ -119,7 +132,6 @@ class UserController extends Controller
             'password_confirmation.min' => 'Konfirmasi kata sandi minimal 5 karakter'
         ]);
         try {
-
 
             $user = Auth::user();
 
