@@ -67,7 +67,7 @@ class BarangmasterController extends Controller
         $barang = Barangmaster::findOrFail($id);
 
         return view('barang.update-barang-master', [
-            'title' => 'Ubah Barang Master',
+            'title' => 'Ubah Barang Utama',
             'barang' => $barang
         ]);
     }
@@ -128,7 +128,7 @@ class BarangmasterController extends Controller
         $data = Barangmaster::with('user')->get();
 
         return view('barang.cetak-barang-master', [
-            'title' => 'Cetak pdf barang master',
+            'title' => 'Cetak pdf barang utama',
             'data' => $data
         ]);
     }
