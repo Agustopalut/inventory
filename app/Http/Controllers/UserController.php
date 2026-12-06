@@ -51,7 +51,7 @@ class UserController extends Controller
                 $user->assignRole($validated['role']);
             });
 
-            return redirect('/users')->with('success', 'Pengguna berhasil tambah');
+            return redirect('/users')->with('success', 'Pengguna berhasil ditambah');
         } catch (\Exception $e) {
             return back()
                 ->withInput()
