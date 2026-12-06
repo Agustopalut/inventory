@@ -26,7 +26,7 @@ class UserController extends Controller
     public function add()
     {
         return view('add-user', [
-            'title' => 'Tambah user'
+            'title' => 'Tambah Pengguna'
         ]);
     }
 
@@ -87,7 +87,7 @@ class UserController extends Controller
         $user = User::where('id', $id)->firstOrFail();
         $roles = Role::all();
         return view('update-user', [
-            'title' => 'update user',
+            'title' => 'Ubah Pengguna',
             'roles' => $roles,
             'user' => $user
         ]);
@@ -109,7 +109,7 @@ class UserController extends Controller
         $user->syncRoles([$validated['role']]);
         $user->save();
 
-        return redirect('/users')->with('success', 'Pengguna berhasil di ubah');
+        return redirect('/users')->with('success', 'Pengguna berhasil diubah');
     }
 
     public function changePassword()

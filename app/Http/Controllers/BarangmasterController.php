@@ -128,7 +128,7 @@ class BarangmasterController extends Controller
         $data = Barangmaster::with('user')->get();
 
         return view('barang.cetak-barang-master', [
-            'title' => 'Cetak pdf barang master',
+            'title' => 'Cetak pdf barang utama',
             'data' => $data
         ]);
     }
