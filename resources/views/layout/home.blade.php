@@ -46,7 +46,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.min.css
                 <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button"
                     data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                    <li><a class="dropdown-item" href="{{ route('change-password') }}">Ubah password</a></li>
+                    <li><a class="dropdown-item" href="{{ route('change-password') }}">Ubah kata sandi</a></li>
                     </li>
                     <li>
                         <hr class="dropdown-divider" />
@@ -54,7 +54,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.min.css
                     <li>
                         <form action="/logout" method="post">
                             @csrf
-                            <button type="submit" name="submit" class="btn btn-danger">Logout</button>
+                            <button type="submit" name="submit" class="btn ms-2 btn-danger">Keluar</button>
                         </form>
                     </li>
                 </ul>

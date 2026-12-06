@@ -30,7 +30,7 @@ class ApprovalRequestController extends Controller
         $data = ApprovalRequest::latest()
             ->paginate(10);
         return view('barang.approval-request', [
-            'title' => 'Approval Request',
+            'title' => 'Permintaan Persetujuan',
             'data' => $data
         ]);
     }

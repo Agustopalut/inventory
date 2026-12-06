@@ -41,8 +41,8 @@
                     </div>
                     <div class="col-md-6">
                         <label for="tanggalMasuk">Tanggal masuk</label>
-                        <input type="Date" class="form-control" name="tanggal_masuk" id="tanggalMasuk"
-                            value="{{ $data->tanggal_masuk }}" readonly>
+                        <input type="text" class="form-control" name="tanggal_masuk" id="tanggalMasuk"
+                            value="{{ \Carbon\Carbon::parse($data->tanggal_masuk)->translatedFormat('d F Y') }}" readonly>
                     </div>
                 </div>
 

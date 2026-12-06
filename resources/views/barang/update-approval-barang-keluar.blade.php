@@ -34,8 +34,8 @@
                 <span>:</span>
             </div>
             <div class="col-md-4">
-                <input type="date" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
-                    readonly value="{{ $tanggal_keluar }}">
+                <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
+                    readonly value="{{ \Carbon\Carbon::parse($tanggal_keluar)->translatedFormat('d F Y') }}">
             </div>
             <div class="col-md-5"></div>
         </div>
