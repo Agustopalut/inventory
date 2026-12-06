@@ -26,7 +26,7 @@ class UserController extends Controller
     public function add()
     {
         return view('add-user', [
-            'title' => 'Tambah user'
+            'title' => 'Tambah Pengguna'
         ]);
     }
 
