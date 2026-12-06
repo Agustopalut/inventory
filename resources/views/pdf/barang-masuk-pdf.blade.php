@@ -153,6 +153,9 @@
                 <th class="subtotal">
                     Subtotal
                 </th>
+                <th class="subtotal">
+                    Subtotal Sisa
+                </th>
                 <th class="user">
                     Dicatat Oleh
                 </th>
@@ -194,6 +197,9 @@
                         Rp{{ number_format($item->harga_satuan, 0, ',', '.') }}
                     </td>
 
+                    <td>
+                        Rp{{ number_format($item->harga_satuan * $item->jumlah, 0, ',', '.') }}
+                    </td>
                     <td>
                         Rp{{ number_format($item->harga_satuan * $item->sisa, 0, ',', '.') }}
                     </td>

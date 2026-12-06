@@ -52,7 +52,7 @@
                             data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="/cetak/barang-master"> <span class="text-light">Cetak barang
-                                        master</span></a>
+                                        utama</span></a>
                                 <a class="nav-link" href="/cetak/barang-masuk"> <span class="text-light">Cetak barang
                                         masuk</span></a>
                                 <a class="nav-link" href="/cetak/barang-keluar"> <span class="text-light">Cetak barang
@@ -86,7 +86,7 @@
             </div>
         </div>
         <div class="sb-sidenav-footer border text-primary">
-            <div class="small">Logged in as:</div>
+            <div class="small">Masuk Sebagai :</div>
             {{ Auth::user()->getRoleNames()->first() }}
         </div>
     </nav>
