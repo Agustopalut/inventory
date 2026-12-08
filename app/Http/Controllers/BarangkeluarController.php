@@ -211,7 +211,7 @@ class BarangkeluarController extends Controller
 
                 History::create([
                     'user_id' => $item->user_id,
-                    'keterangan' => $user->name . " Melakukan Delete barang keluar dengan kode : " . $item->kd_barang_keluar . " Sedang menunggu persetujuan manager",
+                    'keterangan' => $user->name . " Mengirim permintaan persetujuan menghapus barang keluar dengan kode : " . $item->kd_barang_keluar,
                     'tanggal' => Carbon::now()
                 ]);
             });

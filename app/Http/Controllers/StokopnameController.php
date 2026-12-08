@@ -91,7 +91,7 @@ class StokopnameController extends Controller
 
                 History::create([
                     'user_id' => Auth::id(),
-                    'keterangan' => Auth::user()->name . ' Melakukan request input stok opname dengan kode : ' . $kode . ' Sedang menunggu persetujuan manager',
+                    'keterangan' => Auth::user()->name . ' Mengirim permintaan persetujuan menambah stok opname dengan kode : ' . $kode,
                     'tanggal' => Carbon::now()
                 ]);
             });
@@ -134,7 +134,7 @@ class StokopnameController extends Controller
 
                 History::create([
                     'user_id' => Auth::id(),
-                    'keterangan' => Auth::user()->name . ' Menghapus data stok opname dengan kode : ' .  $id . ' Sedang menunggu persetujuan manager',
+                    'keterangan' => Auth::user()->name . ' Mengirim permintaan menghapus data stok opname dengan kode : ' .  $id,
                     'tanggal' => Carbon::now()
                 ]);
             });

@@ -185,7 +185,7 @@ class BarangmasukController extends Controller
 
         History::create([
             'user_id' => Auth::id(),
-            'keterangan' => Auth::user()->name . ' Mengirim permintaan approval update barang : ' . $barangPending->barang_master->nama_barang . ' dengan kode : ' . $barangPending->kd_barang_masuk_pending,
+            'keterangan' => Auth::user()->name . ' Mengirim permintaan persetujuan ubah barang : ' . $barangPending->barang_master->nama_barang . ' dengan kode : ' . $barangPending->kd_barang_masuk_pending,
             'tanggal' => Carbon::now()
         ]);
 
