@@ -67,7 +67,7 @@ class BarangmasterController extends Controller
         $barang = Barangmaster::findOrFail($id);
 
         return view('barang.update-barang-master', [
-            'title' => 'Ubah Barang Master',
+            'title' => 'Ubah Barang Utama',
             'barang' => $barang
         ]);
     }
