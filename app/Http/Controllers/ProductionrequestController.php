@@ -43,6 +43,10 @@ class ProductionrequestController extends Controller
             'jumlah.*' => 'required|integer',
             'keterangan' => 'nullable',
             'tanggal_request' => 'required'
+        ],[
+            'id_barang.*.required' => "Barang wajib dipilih",
+            'jumlah.*.required' => "Jumlah yang diminta wajib diisi",
+            'tanggal_request.required' => 'Tanggal Permintaan wajib diisi'
         ]);
 
         $idBarang = $request->id_barang;

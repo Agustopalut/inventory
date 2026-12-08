@@ -27,6 +27,9 @@
                                 <option value="{{ $item->id_barang }}">{{ $item->nama_barang }}</option>
                             @endforeach
                         </select>
+                        @error('id_barang.0')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="col-md-6 w-50">
                         <label for="satuanBarang" class="form-label">Satuan </label>
@@ -37,7 +40,10 @@
                 <div class="row mt-5">
                     <div class="col-md-6">
                         <label for="jumlah" class="form-label">Jumlah yang diminta </label>
-                        <input type="number" class="form-control step="0.01" min="0.01" @error('jumlah.0') is-invalid @enderror" name="jumlah[]" id="jumlah">
+                        <input type="number" class="form-control @error('jumlah.0') is-invalid @enderror"" step="0.01" min="0.01"  name="jumlah[]" id="jumlah">
+                        @error('jumlah.0')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="col-md-6">
                         <label for="keterangan" class="form-label">Keterangan </label>
@@ -53,6 +59,9 @@
                         <label for="tanggal_request" class="form-label">Tanggal Permintaan </label>
                         <input type="datetime-local" name="tanggal_request" class="form-control @error('tanggal_request') is-invalid
                         @enderror" id="tanggal_request">
+                        @error('tanggal_request')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
             </div>
