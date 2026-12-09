@@ -16,6 +16,9 @@ return new class extends Migration
             $table->string('name');
             $table->string('password');
             $table->rememberToken();
+
+            $table->softDeletes();
+                
             $table->timestamps();
         });
 

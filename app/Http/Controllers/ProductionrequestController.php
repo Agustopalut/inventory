@@ -43,7 +43,7 @@ class ProductionrequestController extends Controller
             'jumlah.*' => 'required|integer',
             'keterangan' => 'nullable',
             'tanggal_request' => 'required'
-        ],[
+        ], [
             'id_barang.*.required' => "Barang wajib dipilih",
             'jumlah.*.required' => "Jumlah yang diminta wajib diisi",
             'tanggal_request.required' => 'Tanggal Permintaan wajib diisi'
@@ -113,7 +113,7 @@ class ProductionrequestController extends Controller
 
                 History::create([
                     'user_id' => Auth::id(),
-                    'keterangan' => Auth::user()->name . ' Menginput production request dengan kode :' . $kode,
+                    'keterangan' => Auth::user()->name . ' Mengirim permintaan barang dengan kode :' . $kode,
                     'tanggal' => Carbon::now()
                 ]);
             });
@@ -130,6 +130,13 @@ class ProductionrequestController extends Controller
     {
         ProductionRequestDetail::where('kd_production_request', $id)->delete();
         $header = ProductionRequestHeader::where('kd_production_request', $id)->firstOrFail();
+
+        History::create([
+            'user_id' => Auth::id(),
+            'keterangan' => Auth::user()->name . ' Menghapus permintaan barang dengan kode :' . $header->kd_production_request,
+            'tanggal' => Carbon::now()
+        ]);
+
         $header->delete();
 
         return redirect('/production-request')->with('success', 'Data berhasil dihapus');

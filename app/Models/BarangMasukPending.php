@@ -27,7 +27,8 @@ class BarangMasukPending extends Model
         'sisa' => 'decimal:2'
     ];
     public function user() {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)
+                    ->withTrashed();
     }
 
     public function barang_master() {

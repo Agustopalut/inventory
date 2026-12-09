@@ -14,49 +14,49 @@ class RolePermissionSeeder extends Seeder
      */
     public function run(): void
     {
-        Permission::create(['name' => 'melihat-user']);
-        Permission::create(['name' => 'update-user']);
-        Permission::create(['name' => 'delete-user']);
-        Permission::create(['name' => 'input-user']);
+        Permission::firstOrCreate(['name' => 'melihat-user']);
+        Permission::firstOrCreate(['name' => 'update-user']);
+        Permission::firstOrCreate(['name' => 'delete-user']);
+        Permission::firstOrCreate(['name' => 'input-user']);
 
-        Permission::create(['name' => 'melihat-barang-master']);
-        Permission::create(['name' => 'update-barang-master']);
-        Permission::create(['name' => 'delete-barang-master']);
-        Permission::create(['name' => 'input-barang-master']);
+        Permission::firstOrCreate(['name' => 'melihat-barang-master']);
+        Permission::firstOrCreate(['name' => 'update-barang-master']);
+        Permission::firstOrCreate(['name' => 'delete-barang-master']);
+        Permission::firstOrCreate(['name' => 'input-barang-master']);
 
-        Permission::create(['name' => 'melihat-barang-masuk']);
-        Permission::create(['name' => 'update-barang-masuk']);
-        Permission::create(['name' => 'delete-barang-masuk']);
-        Permission::create(['name' => 'input-barang-masuk']);
+        Permission::firstOrCreate(['name' => 'melihat-barang-masuk']);
+        Permission::firstOrCreate(['name' => 'update-barang-masuk']);
+        Permission::firstOrCreate(['name' => 'delete-barang-masuk']);
+        Permission::firstOrCreate(['name' => 'input-barang-masuk']);
 
-        Permission::create(['name' => 'melihat-barang-keluar']);
-        Permission::create(['name' => 'update-barang-keluar']);
-        Permission::create(['name' => 'delete-barang-keluar']);
-        Permission::create(['name' => 'input-barang-keluar']);
+        Permission::firstOrCreate(['name' => 'melihat-barang-keluar']);
+        Permission::firstOrCreate(['name' => 'update-barang-keluar']);
+        Permission::firstOrCreate(['name' => 'delete-barang-keluar']);
+        Permission::firstOrCreate(['name' => 'input-barang-keluar']);
 
-        Permission::create(['name' => 'melihat-stok-opname']);
-        Permission::create(['name' => 'update-stok-opname']);
-        Permission::create(['name' => 'delete-stok-opname']);
-        Permission::create(['name' => 'input-stok-opname']);
+        Permission::firstOrCreate(['name' => 'melihat-stok-opname']);
+        Permission::firstOrCreate(['name' => 'update-stok-opname']);
+        Permission::firstOrCreate(['name' => 'delete-stok-opname']);
+        Permission::firstOrCreate(['name' => 'input-stok-opname']);
 
-        Permission::create(['name' => 'melihat-approval-request']);
-        Permission::create(['name' => 'update-approval-request']);
+        Permission::firstOrCreate(['name' => 'melihat-approval-request']);
+        Permission::firstOrCreate(['name' => 'update-approval-request']);
 
-        Permission::create(['name' => 'melihat-production-request']);
-        Permission::create(['name' => 'input-production-request']);
-        Permission::create(['name' => 'delete-production-request']);
+        Permission::firstOrCreate(['name' => 'melihat-production-request']);
+        Permission::firstOrCreate(['name' => 'input-production-request']);
+        Permission::firstOrCreate(['name' => 'delete-production-request']);
 
-        Permission::create(['name' => 'cetak-pdf']);
+        Permission::firstOrCreate(['name' => 'cetak-pdf']);
 
-        Role::create(['name' =>'admin']);
-        Role::create(['name' =>'guest']);
-        Role::create(['name'=>'manager']);
-        Role::create(['name'=>'production']);
+        Role::firstOrCreate(['name' =>'admin']);
+        Role::firstOrCreate(['name' =>'guest']);
+        Role::firstOrCreate(['name'=>'manager']);
+        Role::firstOrCreate(['name'=>'production']);
 
-        $roleAdmin = Role::findByName('admin');
-        $roleGuest = Role::findByName('guest');
-        $roleManager = Role::findByName('manager');
-        $roleProduction = Role::findByName('production');
+        $roleAdmin = Role::findByName('admin','web');
+        $roleGuest = Role::findByName('guest','web');
+        $roleManager = Role::findByName('manager','web');
+        $roleProduction = Role::findByName('production','web');
 
         $roleAdmin->givePermissionTo('melihat-user');
         $roleAdmin->givePermissionTo('update-user');

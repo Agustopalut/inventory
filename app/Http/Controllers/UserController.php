@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\History;
 use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -34,10 +37,11 @@ class UserController extends Controller
     {
 
         $validated = $request->validate([
-            'name' => 'required',
+            'name' => 'required|unique:users,name',
             'role' => 'required',
         ], [
             'name.required' => 'Nama wajib diisi',
+            'name.unique' => 'Nama sudah terdaftar',
             'role.required' => 'Peran wajib dipilih',
         ]);
 
@@ -49,6 +53,12 @@ class UserController extends Controller
                     'password' => bcrypt($password)
                 ]);
                 $user->assignRole($validated['role']);
+
+                History::create([
+                    'user_id' => Auth::id(),
+                    'keterangan' => Auth::user()->name . " Menambahkan " . $validated['name'] . ' Kedalam sistem',
+                    'tanggal' => Carbon::now()
+                ]);
             });
 
             return redirect('/users')->with('success', 'Pengguna berhasil ditambah');
@@ -66,18 +76,21 @@ class UserController extends Controller
         try {
             $user = User::where('id', $id)->firstOrFail();
 
-            $sudahDigunakan = $user->Barangmaster()->exists() || $user->Barangmasuk()->exists() || $user->BarangkeluarHeader()->exists() || $user->StokopnameHeader()->exists();
-
-            if ($sudahDigunakan) {
-                throw new Exception("Pengguna tidak bisa dihapus, karena ada riwayat aktivitas pada sistem");
+            if ($user->id === Auth::id()) {
+                throw new Exception("Anda tidak bisa menghapus diri sendiri");
             }
 
-            $user->delete();
+            History::create([
+                'user_id' => Auth::id(),
+                'keterangan' => Auth::user()->name . " Menonaktifkan " . $user->name . " pada sistem",
+                'tanggal' => Carbon::now()
+            ]);
 
-            return redirect('/users')->with('success', "Pengguna berhasil dihapus");
+            $user->delete();
+            return redirect('/users')->with('success', "Pengguna berhasil dinonaktifkan");
         } catch (\Exception $e) {
             return back()
-                    ->with('error', $e->getMessage());
+                ->with('error', $e->getMessage());
         }
     }
 
@@ -97,10 +110,14 @@ class UserController extends Controller
     {
 
         $validated = $request->validate([
-            'name' => 'required',
+            'name' => [
+                'required',
+                Rule::unique('users','name')->ignore($id)
+            ],
             'role' => 'required'
         ], [
             'name.required' => 'Nama wajib diisi',
+            'name.unique' => 'Nama sudah terdaftar',
             'role.required' => 'Peran wajib dipilih'
         ]);
 

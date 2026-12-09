@@ -20,7 +20,8 @@ class ProductionRequestHeader extends Model
     public $incrementing = 'false';
 
     public function user() {
-        return $this->belongsTo(User::class,'user_id');
+        return $this->belongsTo(User::class,'user_id')
+                    ->withTrashed();
     }
     public function production_request_detail() {
         return $this->hasMany(ProductionRequestDetail::class,'kd_production_request');

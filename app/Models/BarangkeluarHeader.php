@@ -20,7 +20,8 @@ class BarangkeluarHeader extends Model
     ];
 
     public function users() {
-        return $this->belongsTo(User::class,'user_id');
+        return $this->belongsTo(User::class,'user_id')
+                    ->withTrashed();
     }
 
     public function detail(){
