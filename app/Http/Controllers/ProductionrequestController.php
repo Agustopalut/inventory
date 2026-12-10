@@ -81,7 +81,7 @@ class ProductionrequestController extends Controller
                         strtolower($barang->satuan) !== 'kg' &&
                         !ctype_digit((string) $jumlah[$index])
                     ) {
-                        throw new Exception($barang->nama_barang . " satuanya : " . $barang->satuan  . ', wajib memasukan bilangan bulat.');
+                        throw new Exception($barang->nama_barang . " satuannya : " . $barang->satuan  . ', wajib memasukan bilangan bulat.');
                     }
 
                     $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 15;
