@@ -39,8 +39,8 @@ class ProductionrequestController extends Controller
         $request->validate([
             'id_barang' => 'required|array',
             'id_barang.*' => 'required|integer',
-            'jumlah' => 'required|array',
-            'jumlah.*' => 'required|integer',
+            'jumlah' => 'required|array|min:1',
+            'jumlah.*' => 'required|numeric|min:1',
             'keterangan' => 'nullable',
             'tanggal_request' => 'required'
         ], [
@@ -76,6 +76,13 @@ class ProductionrequestController extends Controller
                     $barang = Barangmaster::where('id_barang', $item)
                         ->lockForUpdate()
                         ->firstOrFail();
+
+                    if (
+                        strtolower($barang->satuan) !== 'kg' &&
+                        !ctype_digit((string) $jumlah[$index])
+                    ) {
+                        throw new Exception($barang->nama_barang . " satuanya : " . $barang->satuan  . ', wajib memasukan bilangan bulat.');
+                    }
 
                     $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 15;
                     $sisastok = $barang->stok - $jumlahDiminta;
@@ -149,7 +156,7 @@ class ProductionrequestController extends Controller
             ->firstOrFail();
 
         return view('barang.detail-production-request', [
-            'title' => 'Detai Permintaan Produksi',
+            'title' => 'Detail Permintaan Produksi',
             'itemHeader' => $itemHeader,
             'itemDetail' => $itemHeader->production_request_detail
         ]);

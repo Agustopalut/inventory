@@ -24,7 +24,7 @@ return new class extends Migration
             ->references('id_barang')
             ->on('barang_master');
 
-            $table->unsignedInteger('jumlah_yang_diminta');
+            $table->decimal('jumlah_yang_diminta',10,2);
             $table->timestamps();
 
         });

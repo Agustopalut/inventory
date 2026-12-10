@@ -101,6 +101,14 @@ class BarangkeluarController extends Controller
                     $barang = Barangmaster::where('id_barang', $id_barang)
                         ->lockForUpdate()
                         ->firstOrFail();
+
+                    if (
+                        strtolower($barang->satuan) !== 'kg' &&
+                        !ctype_digit((string) $jumlah[$index])
+                    ) {
+                        throw new Exception( $barang->nama_barang . " satuanya : " . $barang->satuan  . ', wajib memasukan bilangan bulat.');
+                    }
+                    
                     $minimumstok = strtolower($barang->satuan) === 'kg' ? 25 : 15;
 
                     $sisastok = $totalStok - $jumlahDiminta;

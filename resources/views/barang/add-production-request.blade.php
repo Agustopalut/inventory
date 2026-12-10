@@ -40,7 +40,7 @@
                 <div class="row mt-5">
                     <div class="col-md-6">
                         <label for="jumlah" class="form-label">Jumlah yang diminta </label>
-                        <input type="number" class="form-control @error('jumlah.0') is-invalid @enderror"" step="0.01" min="0.01"  name="jumlah[]" id="jumlah">
+                        <input type="number" class="form-control @error('jumlah.0') is-invalid @enderror" step="0.01" min="0.01"  name="jumlah[]" id="jumlah">
                         @error('jumlah.0')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror

@@ -147,7 +147,11 @@
                         </td>
 
                         <td>
-                            {{ number_format($jumlah, 0, ',', '.') }}
+                            @if (strtolower($barangMaster->satuan) == 'kg')
+                                {{ rtrim(rtrim(number_format($jumlah, 2, '.', ''), '0'), '.') }}
+                            @else
+                                {{ number_format($jumlah, 0, ',', '.') }}
+                            @endif
                         </td>
 
                         <td>

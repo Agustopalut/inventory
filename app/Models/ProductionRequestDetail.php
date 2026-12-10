@@ -16,6 +16,11 @@ class ProductionRequestDetail extends Model
     ];
     protected $primaryKey = 'id_detail_production_request';
     protected $keyType = 'int';
+
+    protected $casts = [
+        'jumlah_yang_diminta' => 'decimal:2',
+    ];
+
     public $incrementing = true;
 
     public function production_request_header() {
