@@ -48,7 +48,7 @@
             </div>
             <div class="col-md-4">
                 <input type="text" class="form form-control border-top-0 border-start-0 border-end-0 border border-dark"
-                    readonly value="{{ $opnameHeader->user->name  }}">
+                    readonly value="{{ ucfirst($opnameHeader->user->name)  }}">
             </div>
             <div class="col-md-5"></div>
         </div>

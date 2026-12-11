@@ -92,7 +92,7 @@ class BarangmasukController extends Controller
         History::create([
             'user_id' => Auth::id(),
             'id_referesni' => $kode,
-            'keterangan' => Auth::user()->name . ' mengirim permintaan persetujuan menambah barang masuk ' . $barang->nama_barang . ' dengan kode : ' . $kode,
+            'keterangan' => Auth::user()->name . ' Mengirim permintaan persetujuan menambah barang masuk ' . $barang->nama_barang . ' dengan kode : ' . $kode,
             'tanggal' => Carbon::now()
         ]);
 

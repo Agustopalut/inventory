@@ -47,7 +47,7 @@
             <div class="row mt-5">
                 <div class="col-md-6">
                     <label for="user" class="form-label">Dicatat oleh: </label>
-                    <input type="text" class="form-control" id="user" value="{{ $barang->user->name }}" disabled
+                    <input type="text" class="form-control" id="user" value="{{ ucfirst($barang->user->name) }}" disabled
                         readonly>
                 </div>
                 <div class="col-md-6">

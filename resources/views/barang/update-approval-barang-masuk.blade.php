@@ -65,7 +65,7 @@
                     <div class="col-md-6 mt-3">
                         <label for="user">Diajukan Oleh</label>
                         <input type="text" class="form-control" name="user" id="user"
-                            value="{{ $data->user->name }}" readonly>
+                            value="{{ ucfirst($data->user->name) }}" readonly>
                     </div>
                 </div>
             </div>

@@ -171,7 +171,7 @@
 
                         @if ($loop->first)
                             <td rowspan="{{ $jumlahDetail }}">
-                                {{ $header->user->name ?? '-' }}
+                                {{ ucfirst($header->user->name) ?? '-' }}
                             </td>
                         @endif
                     </tr>

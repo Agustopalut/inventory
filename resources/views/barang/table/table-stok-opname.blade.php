@@ -2,7 +2,7 @@
     <tr class="text-center">
         <td>{{ $item->kd_opname }}</td>
         <td>{{ \Carbon\Carbon::parse($item->tangga_opname)->translatedFormat('d F Y') }}</td>
-        <td>{{ $item->user->name }}</td>
+        <td>{{ ucfirst($item->user->name) }}</td>
         <td>{{ $item->stok_opname_detail_count }}</td>
         <td>
             <a href="/detail/stok-opname/{{ $item->kd_opname }}" class="btn btn-success">Lihat</a>

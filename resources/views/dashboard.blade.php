@@ -64,7 +64,7 @@
                                     <td class="text-center">
                                         {{ $loop->iteration + ($data->currentPage() - 1) * $data->perPage() }}</td>
                                     <td class="text-center">{{ $item->created_at->format('d-m-Y') }}</td>
-                                    <td class="text-center">{{ $item->keterangan }}</td>
+                                    <td class="text-center">{{ ucfirst($item->keterangan) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

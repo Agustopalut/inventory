@@ -32,7 +32,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="exampleInputPassword1" class="form-label">Dicatat Oleh :</label>
-                        <input type="text" class="form-control text-capitalize" value="{{ $data->user->name }}" readonly disabled>
+                        <input type="text" class="form-control text-capitalize" value="{{ ucfirst($data->user->name) }}" readonly disabled>
                     </div>
                 </div>
 

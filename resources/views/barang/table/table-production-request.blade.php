@@ -6,7 +6,7 @@
             {{ \Carbon\Carbon::parse($item->tanggal_request)->locale('id')->translatedFormat('d F Y, h:i : a') }}
         </td>
         <td class="text-center">{{ $item->production_request_detail->count() }}</td>
-        <td class="text-center">{{ $item->user->name }}</td>
+        <td class="text-center">{{ ucfirst($item->user->name) }}</td>
         <td class="text-center">
             <a href="{{ route('detail.production-request', ['id' => $item->kd_production_request]) }}"
                 class="btn btn-success btn-sm">Lihat</a>

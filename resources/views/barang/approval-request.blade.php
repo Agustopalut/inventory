@@ -29,7 +29,7 @@
             @foreach ($data as $item)
                 <tr>
                     <th class="text-center" scope="row">{{ $item->kd_transaksi_pending }}</th>
-                    <td class="text-center">{{ $item->user->name }}</td>
+                    <td class="text-center">{{ ucfirst($item->user->name) }}</td>
                     <td class="text-center">{{ $item->modul }}</td>
                     <td class="text-center">{{ $item->aksi }}</td>
                     <td class="text-center">{{ \Carbon\Carbon::parse($item->tanggal_request)->translatedFormat('d F Y') }}

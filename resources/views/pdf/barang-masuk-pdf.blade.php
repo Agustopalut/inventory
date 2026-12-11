@@ -204,7 +204,7 @@
                         Rp{{ number_format($item->harga_satuan * $item->sisa, 0, ',', '.') }}
                     </td>
                     <td>
-                        {{ $item->user->name }}
+                        {{ ucfirst($item->user->name) }}
                     </td>
                 </tr>
             @endforeach

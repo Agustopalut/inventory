@@ -4,7 +4,7 @@
         <td class="text-center">{{ \Carbon\Carbon::parse($item->tanggal_keluar)->translatedFormat('d F Y') }}
         </td>
         <td class="text-center">{{ $item->tujuan }}</td>
-        <td class="text-center">{{ $item->users->name }}</td>
+        <td class="text-center">{{ ucfirst($item->users->name) }}</td>
         <td class="text-center">
             <a href="/barang-keluar/{{ $item->kd_barang_keluar }}" class="btn btn-success">Lihat</a>
             @can('delete-barang-keluar')
