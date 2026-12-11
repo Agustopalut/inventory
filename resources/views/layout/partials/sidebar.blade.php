@@ -34,8 +34,14 @@
                                 <a class="nav-link" href="/barang-keluar"> <span class="text-light">Barang Keluar</span>
                                 </a>
                                 <a class="nav-link" href="/stok-opname"> <span class="text-light">Stok Opname</span> </a>
+
+                                @can('melihat-approval-request')
+
                                 <a class="nav-link" href="/approval-request"> <span class="text-light">Permintaan
                                         Persetujuan</span> </a>
+                                    
+                                @endcan
+                                
                             </nav>
                         </div>
                     </a>
