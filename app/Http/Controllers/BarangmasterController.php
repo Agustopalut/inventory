@@ -32,12 +32,13 @@ class BarangmasterController extends Controller
 
         $validated = $request->validate([
             'nama_barang' => 'required|regex:/^[\pL\pN\s.-]+$/u|string|max:100|min:3|unique:barang_master,nama_barang',
-            'satuan' => 'required|string',
+            'satuan' => 'required|string|regex:/^[a-zA-Z\s]+$/',
         ], [
             'nama_barang.required' => 'nama barang wajib diisi',
             'nama_barang.unique' => 'Barang sudah terdaftar',
             'nama_barang.regex' => "Masukan nama barang dengan benar, tidak boleh menggunakan simbol atau angka",
-            'satuan.required' => 'satuan wajib diisi'
+            'satuan.required' => 'satuan wajib diisi',
+            'satuan.regex' => "Satuan tidak boleh mengandung angka atau karakter khusus"
         ]);
 
         $namaBarang = ucwords(strtolower($validated['nama_barang']));
