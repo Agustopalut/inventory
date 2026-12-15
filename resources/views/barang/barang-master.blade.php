@@ -20,7 +20,7 @@
         <thead>
             <tr>
                 <th class="text-center" scope="col">No</th>
-                <th class="text-center" scope="col">Nama</th>
+                <th class="text-center" scope="col">Nama Barang</th>
                 <th class="text-center" scope="col">Stok</th>
                 <th class="text-center" scope="col">Satuan</th>
                 <th class="text-center" scope="col">Aksi</th>
