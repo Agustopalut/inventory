@@ -17,7 +17,7 @@
 
         <div class="mt-4">
             <span>Keterangan</span>
-            <textarea name="keterangan" id=""
+            <textarea name="keterangan" id="" style="resize: none;"
                 class="form-control mt-2 @error('keterangan')
                 is-invalid
             @enderror ">{{ old('keterangan') }}</textarea>
@@ -46,10 +46,10 @@
                         <td><input type="text" value="{{ $data->nama_barang }}" class="form-control form-control-sm"
                                 readonly></td>
                         <td><input type="number" name="stok_sistem[]" step="0.01"
-    min="0.01" value="{{ $data->satuan === 'Kg' ? rtrim(rtrim(number_format($data->stok, 2, '.', ''), '0'), '.') : (int)$data->stok }}"
+    min="0.00" value="{{ $data->satuan === 'Kg' ? rtrim(rtrim(number_format($data->stok, 2, '.', ''), '0'), '.') : (int)$data->stok }}"
                                 class="form-control form-control-sm" readonly></td>
                         <td><input type="number" step="0.01"
-    min="0.01" name="stok_fisik[]"
+    min="0.00" name="stok_fisik[]"
                                 class="form-control form-control-sm @error('stok_fisik.'. $index)
                             is-invalid
                         @enderror " value="{{ old('stok_fisik.' . $index) }}">

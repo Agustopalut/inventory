@@ -63,7 +63,7 @@
     </div>
     <div class="row mt-2">
         <div class="col-md-12">
-            <textarea name="" id="" cols="120" rows="5" draggable="off" readonly>{{ $itemHeader->keterangan }}</textarea>
+            <textarea name="" id="" class="textarea-no-resize" style="resize: none;" cols="120" rows="5" draggable="off" readonly>{{ $itemHeader->keterangan }}</textarea>
         </div>
     </div>
 

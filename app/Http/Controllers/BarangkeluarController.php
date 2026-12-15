@@ -51,7 +51,7 @@ class BarangkeluarController extends Controller
             'id_barang.*' => 'required|integer',
 
             'jumlah' => 'required|array|min:1',
-            'jumlah.*' => 'required|numeric|min:1|regex:/^[a-zA-Z\s]+$/',
+            'jumlah.*' => 'required|numeric|min:1',
         ], [
             'tujuan.required' => "Kolom tujuan wajib diisi",
             'id_barang.required' => "Barang wajib dipilih",

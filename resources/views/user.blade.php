@@ -28,7 +28,7 @@
             @foreach ($users as $user)
                 <tr class="text-center">
                     <th scope="row">{{ $loop->iteration }}</th>
-                    <td>{{ $user->name }}</td>
+                    <td>{{ ucfirst($user->name) }}</td>
                     <td>{{ $user->getRoleNames()->first() }}</td>
                     @can('update-user')
                         <td>
