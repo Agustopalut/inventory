@@ -25,21 +25,31 @@ Route::get('/register', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/users', [UserController::class, 'index']);
-    Route::get('/add-user', [UserController::class, 'add']);
-    Route::post('/add-user', [UserController::class, 'store']);
+    Route::middleware(['permission:input-user'])->group(function () {
+        Route::get('/add-user', [UserController::class, 'add']);
+        Route::post('/add-user', [UserController::class, 'store']);
+    });
     Route::delete('/delete/user/{id}', [UserController::class, 'delete']);
-    Route::get('/update/user/{id}', [UserController::class, 'update']);
-    Route::patch('/update/user/{id}', [UserController::class, 'edit']);
+    Route::middleware(['permission:update-user'])->group(function () {
+        Route::get('/update/user/{id}', [UserController::class, 'update']);
+        Route::patch('/update/user/{id}', [UserController::class, 'edit']);
+    });
+
 
 
     Route::get('/barang-masuk', [BarangmasukController::class, 'index']);
     Route::get('/barang-masuk/search', [BarangmasukController::class, 'search'])->name('barangmasuk.search');
-    Route::get('/input-barang-masuk', [BarangmasukController::class, 'input']);
+    Route::middleware(['permission:input-barang-masuk'])->group(function () {
+
+        Route::get('/input-barang-masuk', [BarangmasukController::class, 'input']);
+        Route::post('/input-barang-masuk', [BarangmasukController::class, 'store']);
+    });
     Route::get('/barang-masuk/{id}', [BarangmasukController::class, 'getBarang']);
-    Route::post('/input-barang-masuk', [BarangmasukController::class, 'store']);
     Route::get('/delete/barang-masuk/{id}', [BarangmasukController::class, 'getBarangForDelete'])->name('barangmasuk.delete');
-    Route::get('/update/barang-masuk/{id}', [BarangmasukController::class, 'update'])->name('barangmasuk.update');
-    Route::put('/update/barang-masuk/{id}', [BarangmasukController::class, 'updateStore']);
+    Route::middleware(['permission:update-barang-masuk'])->group(function () {
+        Route::get('/update/barang-masuk/{id}', [BarangmasukController::class, 'update'])->name('barangmasuk.update');
+        Route::put('/update/barang-masuk/{id}', [BarangmasukController::class, 'updateStore']);
+    });
     Route::get('/details/barang-masuk/{id}', [BarangmasukController::class, 'details'])->name('barangmasuk.detail');
     Route::get('/cetak/barang-masuk', [BarangmasukController::class, 'cetak'])->name('cetak.barang-masuk');
     Route::get('/cetak/barang-masuk/filter', [BarangmasukController::class, 'filterbarangmasuk'])->name('filter.barang-masuk');
@@ -48,22 +58,29 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/barang-keluar', [BarangkeluarController::class, 'index']);
-    Route::get('/input/barang-keluar', [BarangkeluarController::class, 'input']);
-    Route::post('/input/barang-keluar', [BarangkeluarController::class, 'store']);
     Route::get('/barang-keluar/search', [BarangkeluarController::class, 'search'])->name('barangkeluar.search');
+    Route::middleware(['permission:input-barang-keluar'])->group(function () {
+        Route::post('/input/barang-keluar', [BarangkeluarController::class, 'store']);
+        Route::get('/input/barang-keluar', [BarangkeluarController::class, 'input']);
+    });
     Route::get('/barang-keluar/{id}', [BarangkeluarController::class, 'detail']);
     Route::get('/delete/barang-keluar/{id}', [BarangkeluarController::class, 'getBarangForDelete']);
     Route::get('/cetak/barang-keluar', [BarangkeluarController::class, 'cetak'])->name('cetak.barang-keluar');
     Route::get('/cetak/barang-keluar/filter', [BarangkeluarController::class, 'filterBarangKeluar'])->name('filter.barang-keluar');
     Route::get('/cetak/barang-keluar/pdf', [PdfController::class, 'barang_keluar'])->name('print.barang-keluar');
 
+
     Route::get('/barang-master', [BarangmasterController::class, 'index']);
-    Route::post('/barang-master', [BarangmasterController::class, 'store']);
     Route::get('/barang-master/search', [BarangmasterController::class, 'search'])->name('barangmaster.search');
-    Route::get('/input-barang-master', [BarangmasterController::class, 'input']);
+    Route::middleware(['permission:input-barang-master'])->group(function () {
+        Route::get('/input-barang-master', [BarangmasterController::class, 'input']);
+        Route::post('/barang-master', [BarangmasterController::class, 'store']);
+    });
     Route::get('/barang-master/detail/{id}', [BarangmasterController::class, 'detail']);
-    Route::get('/update/barang-master/{id}', [BarangmasterController::class, 'update']);
-    Route::put('/update/barang-master/{id}', [BarangmasterController::class, 'edit']);
+    Route::middleware(['permission:update-barang-master'])->group(function () {
+        Route::get('/update/barang-master/{id}', [BarangmasterController::class, 'update']);
+        Route::put('/update/barang-master/{id}', [BarangmasterController::class, 'edit']);
+    });
     Route::delete('/delete/barang-master/{id}', [BarangmasterController::class, 'destroy']);
     Route::get('/cetak/barang-master', [BarangmasterController::class, 'cetak']);
     Route::get('/print/barang-master', [PdfController::class, 'barang_master'])->name('print.barang-master');
@@ -81,8 +98,13 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/stok-opname', [StokopnameController::class, 'index']);
     Route::get('/stok-opname/search', [StokopnameController::class, 'search'])->name('stokopname.search');
-    Route::get('/input/stok-opname', [StokopnameController::class, 'input']);
-    Route::post('/input/stok-opname', [StokopnameController::class, 'store']);
+
+    Route::middleware(['permission:input-stok-opname'])->group(function () {
+
+        Route::get('/input/stok-opname', [StokopnameController::class, 'input']);
+        Route::post('/input/stok-opname', [StokopnameController::class, 'store']);
+    });
+
     Route::get('/detail/stok-opname/{id}', [StokopnameController::class, 'detail']);
     Route::get('/delete/stok-opname/{id}', [StokopnameController::class, 'delete']);
     Route::get('/cetak/stok-opname/', [StokopnameController::class, 'cetak'])->name('cetak.stok-opname');
@@ -91,8 +113,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/production-request', [ProductionrequestController::class, 'index'])->name('production-request.index');
     Route::get('/production-request/search', [ProductionrequestController::class, 'search'])->name('production.search');
-    Route::get('/input/production-request', [ProductionrequestController::class, 'input']);
-    Route::post('/input/production-request', [ProductionrequestController::class, 'store']);
+    Route::middleware(['permission:input-production-request'])->group(function () {
+        Route::get('/input/production-request', [ProductionrequestController::class, 'input']);
+        Route::post('/input/production-request', [ProductionrequestController::class, 'store']);
+    });
     Route::delete('/delete/production-request/{id}', [ProductionrequestController::class, 'delete'])->name('delete.production-request');
     Route::get('/detail/production-request/{id}', [ProductionrequestController::class, 'detail'])->name('detail.production-request');
 
