@@ -65,9 +65,15 @@
             Silakan kembali ke halaman utama.
         </p>
 
-        <a href="{{ route('dashboard') }}">
-            Kembali ke Dashboard
-        </a>
+        @if(auth()->user()->hasRole('production'))
+    <a href="{{ route('production-request.index') }}">
+        Kembali ke Permintaan Produksi
+    </a>
+@else
+    <a href="{{ route('dashboard') }}">
+        Kembali ke Dashboard
+    </a>
+@endif
     </div>
 
 </body>
