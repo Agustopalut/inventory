@@ -19,6 +19,12 @@ return new class extends Migration
             ->references('id_barang')
             ->on('barang_master');
 
+            $table->string('kd_barang_masuk');
+            $table->foreign('kd_barang_masuk')
+                ->references('kd_barang_masuk')
+                ->on('barang_masuk')
+                ->restrictOnDelete();
+
             $table->decimal('stok_fisik',10,2)->default(0);
             $table->decimal('stok_sistem',10,2)->default(0);
 

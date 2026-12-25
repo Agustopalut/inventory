@@ -77,7 +77,8 @@ class ApprovalRequestController extends Controller
 
             case 'stok-opname':
                 $opnameHeader = StokOpnameHeaderPending::with('user')->where('kd_opname_pending', $id)->firstOrFail();
-                $opnameDetail = StokOpnameDetailPending::with('barang_master')->where('kd_opname_pending', $id)->get();
+                $opnameDetail = StokOpnameDetailPending::with(['barang_master', 'barang_masuk'])->where('kd_opname_pending', $id)->get();
+                // dd($opnameDetail);
                 // dd($opnameDetail->barang_master);
 
                 return view('barang.update-approval-stok-opname', [
@@ -496,11 +497,27 @@ class ApprovalRequestController extends Controller
                         foreach ($opnameDetailPending as $item) {
                             StokOpnameDetail::create([
                                 'id_barang' => $item->id_barang,
+                                'kd_barang_masuk' => $item->kd_barang_masuk,
                                 'stok_fisik' => $item->stok_fisik,
                                 'stok_sistem' => $item->stok_sistem,
                                 'kd_opname' => $item->kd_opname_pending
                             ]);
+                            $barangmaster = Barangmaster::where(
+                                'id_barang',
+                                $item->id_barang
+                            )
+                            ->firstOrFail();
+                            
+                            $barangmasuk = Barangmasuk::where('kd_barang_masuk', $item->kd_barang_masuk)->firstOrFail();
+                            $barangmasuk->sisa = $item->stok_fisik;
+                            $barangmasuk->save();
+
+                            $totalstok = Barangmasuk::where('id_barang', $item->id_barang)
+                                ->sum('sisa');
+                            $barangmaster->stok = $totalstok;
+                            $barangmaster->save();
                         }
+
 
                         History::create([
                             'user_id' => Auth::id(),
@@ -512,7 +529,6 @@ class ApprovalRequestController extends Controller
                     return redirect('/approval-request')->with('success', 'Data berhasil disimpan');
                 } catch (\Exception $e) {
                     return back()
-                        ->wihtInput()
                         ->with('error', $e->getMessage());
                 }
             } else if ($validated['status'] === 'Ditolak') {

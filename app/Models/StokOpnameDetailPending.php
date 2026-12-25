@@ -13,6 +13,7 @@ class StokOpnameDetailPending extends Model
         'id_barang',
         'stok_fisik',
         'stok_sistem',
+        'kd_barang_masuk',
         'kd_opname_pending'
     ];
 
@@ -30,5 +31,8 @@ class StokOpnameDetailPending extends Model
 
     public function barang_master(){
         return $this->belongsTo(Barangmaster::class,'id_barang');
+    }
+    public function barang_masuk(){
+        return $this->belongsTo(Barangmasuk::class,'kd_barang_masuk');
     }
 }

@@ -16,16 +16,22 @@ return new class extends Migration
 
             $table->unsignedBigInteger('id_barang');
             $table->foreign('id_barang')
-            ->references('id_barang')
-            ->on('barang_master');
-            
-            $table->decimal('stok_fisik',10,2)->default(0);
-            $table->decimal('stok_sistem',10,2)->default(0);
+                ->references('id_barang')
+                ->on('barang_master');
+
+            $table->string('kd_barang_masuk');
+            $table->foreign('kd_barang_masuk')
+                ->references('kd_barang_masuk')
+                ->on('barang_masuk')
+                ->restrictOnDelete();
+
+            $table->decimal('stok_fisik', 10, 2)->default(0);
+            $table->decimal('stok_sistem', 10, 2)->default(0);
 
             $table->string('kd_opname');
             $table->foreign('kd_opname')
-            ->references('kd_opname')
-            ->on('stok_opname_header');
+                ->references('kd_opname')
+                ->on('stok_opname_header');
             $table->timestamps();
         });
     }

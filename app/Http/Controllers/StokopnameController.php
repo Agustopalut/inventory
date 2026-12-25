@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ApprovalRequest;
 use App\Models\Barangmaster;
+use App\Models\Barangmasuk;
 use App\Models\History;
 use App\Models\StokOpnameDetail;
 use App\Models\StokOpnameDetailPending;
@@ -31,7 +32,13 @@ class StokopnameController extends Controller
     public function input()
     {
 
-        $item = Barangmaster::all();
+        $item = Barangmasuk::with('barang_master')
+            ->where('sisa', '>', 0)
+            ->orderBy('id_barang')
+            ->orderBy('tanggal_masuk', 'asc')
+            ->get()
+            ->groupBy('id_barang');
+
         return view('barang.add-stok-opname', [
             'title' => 'Tambah stok opname',
             'item' => $item
@@ -40,21 +47,20 @@ class StokopnameController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'id_barang' => 'required|array',
-            'id_barang.*' => 'required',
+        
+        $validate = $request->validate([
             'stok_fisik' => 'required|array',
             'stok_fisik.*' => 'required',
-            'stok_sistem' => 'required|array',
-            'stok_sistem.*' => 'required',
             'tanggal_opname' => 'required',
-            'keterangan' => 'nullable'
+            'keterangan' => 'nullable',
+            'kd_barang_masuk' => 'required|array|min:1',
+            'kd_barang_masuk.*' => 'required|',
         ], [
             'stok_fisik.required' => 'stok fisik wajib diisi',
             'stok_fisik.*.required' => 'setiap stok fisik wajib diisi',
-            'stok_sistem.required' => 'stok sistem wajib diisi',
-            'stok_sistem.*.required' => 'setiap stok sistem wajib diisi',
-            'tanggal_opname.required' => 'Tanggal opname wajib diisi'
+            'tanggal_opname.required' => 'Tanggal opname wajib diisi',
+            'kd_barang_masuk.required' => 'Data batch barang wajib tersedia.',
+            'kd_barang_masuk.*.required' => 'Identitas batch tidak boleh kosong.',
         ]);
         try {
             $last = StokOpnameHeaderPending::orderBy('kd_opname_pending', 'desc')->first();
@@ -64,7 +70,30 @@ class StokopnameController extends Controller
                 $nomor = 1;
             }
             $kode = 'SO' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
-            DB::transaction(function () use ($kode, $request) {
+            StokOpnameHeaderPending::create([
+                'kd_opname_pending' => $kode,
+                'tangga_opname' => $validate['tanggal_opname'],
+                'keterangan' => $validate['keterangan'],
+                'user_id' => Auth::id()
+            ]);
+            DB::transaction(function () use ($kode, $validate) {
+
+                foreach ($validate['kd_barang_masuk'] as $index => $idbatch) {
+                    $batch = Barangmasuk::with('barang_master')->where('kd_barang_masuk', $idbatch)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    $stoksistem = $batch->sisa;
+                    $stokfisik = $validate['stok_fisik'][$index];
+                    StokOpnameDetailPending::create([
+                        'id_barang' => $batch->barang_master->id_barang,
+                        'kd_barang_masuk' => $batch->kd_barang_masuk,
+                        'stok_sistem' => $stoksistem,
+                        'stok_fisik' => $stokfisik,
+                        'kd_opname_pending' => $kode
+                    ]);
+                }
+
                 ApprovalRequest::create([
                     'kd_transaksi_pending' => $kode,
                     'user_id' => Auth::id(),
@@ -73,21 +102,6 @@ class StokopnameController extends Controller
                     'aksi' => 'Menambah'
                 ]);
 
-                StokOpnameHeaderPending::create([
-                    'kd_opname_pending' => $kode,
-                    'tangga_opname' => $request->tanggal_opname,
-                    'keterangan' => $request->keterangan,
-                    'user_id' => Auth::id()
-                ]);
-
-                foreach ($request->id_barang as $index => $item) {
-                    StokOpnameDetailPending::create([
-                        'id_barang' => $item,
-                        'stok_sistem' => $request->stok_sistem[$index],
-                        'stok_fisik' => $request->stok_fisik[$index],
-                        'kd_opname_pending' => $kode
-                    ]);
-                }
 
                 History::create([
                     'user_id' => Auth::id(),
@@ -98,7 +112,11 @@ class StokopnameController extends Controller
 
             return redirect('/stok-opname')->with('pending', 'Permintaan menambah data stok opname berhasil dikirim, sedang menunggu persetujuan manager');
         } catch (\Exception $e) {
-
+            dd($e->getMessage(), $e->getFile(), $e->getLine());
+            \Illuminate\Support\Facades\Log::error('Gagal menyimpan stok opname: ' . $e->getMessage(), [
+            'file' => $e->getFile(),
+            'line' => $e->getLine()
+        ]);
             return back()
                 ->withInput()
                 ->with('error', $e->getMessage());

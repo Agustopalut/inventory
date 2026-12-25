@@ -38,6 +38,12 @@ class Barangmasuk extends Model
     public function barang_keluar_detail_pending() {
         return $this->hasMany(BarangkeluarDetailPending::class,'kd_barang_masuk');
     }
+    public function stok_opname_pending() {
+        return $this->hasMany(StokOpnameDetailPending::class,'kd_barang_masuk');
+    }
+    public function stok_opname() {
+        return $this->hasMany(StokOpnameDetail::class,'kd_barang_masuk');
+    }
 
     public function barang_master() {
         return $this->belongsTo(Barangmaster::class,'id_barang');

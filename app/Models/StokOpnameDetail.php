@@ -14,6 +14,7 @@ class StokOpnameDetail extends Model
         'id_barang',
         'stok_fisik',
         'stok_sistem',
+        'kd_barang_masuk',
         'kd_opname'
     ];
 
@@ -32,5 +33,8 @@ class StokOpnameDetail extends Model
 
     public function barang_master() {
         return $this->BelongsTo(Barangmaster::class,'id_barang');
+    }
+    public function barang_masuk() {
+        return $this->BelongsTo(Barangmasuk::class,'kd_barang_masuk');
     }
 }
